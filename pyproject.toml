@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "design2real"
+version = "0.1.0"
+description = "Design2Real: Controllable walkthrough video generation from floor plans and 3D proxies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+  {name = "Chenxi Song"},
+  {name = "Yujie Yan"},
+  {name = "Jiuyun Zhang"},
+  {name = "Zirui Li"},
+  {name = "Minghui Hu"},
+  {name = "Chi Zhang"},
+]
+
+[tool.setuptools.packages.find]
+include = ["d2r*"]
+
+[tool.setuptools.package-data]
+"d2r.proxy" = ["*.cpp"]

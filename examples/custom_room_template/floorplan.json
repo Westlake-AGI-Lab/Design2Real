@@ -1,0 +1,192 @@
+{
+  "schema": "floorplan-preview.plan.v1",
+  "case_id": "custom_study_room",
+  "title": "Custom Sunlit Study",
+  "source": "User-authored floor plan and 3D object proxy specification.",
+  "units": "metres",
+  "height": 3.1,
+  "style": "An empty sunlit modern study room with warm white plaster walls, light oak flooring, and soft daylight through the north window.",
+  "materials": {
+    "wall": "smooth matte warm-white plaster",
+    "floor": "natural light-oak wide-plank timber",
+    "window": "black-steel casement window looking onto garden greenery",
+    "ceiling": "flat matte white plaster ceiling"
+  },
+  "rooms": [
+    [
+      "Study",
+      [
+        0.0,
+        0.0,
+        5.4,
+        4.6
+      ]
+    ]
+  ],
+  "floors": [
+    [
+      0.0,
+      0.0,
+      5.4,
+      4.6
+    ]
+  ],
+  "walls": [
+    {
+      "id": "north",
+      "start": [
+        0.0,
+        4.6
+      ],
+      "end": [
+        5.4,
+        4.6
+      ],
+      "thickness": 0.18,
+      "openings": [
+        {
+          "kind": "window",
+          "start": 1.4,
+          "end": 3.8,
+          "sill": 0.75,
+          "top": 2.65
+        }
+      ]
+    },
+    {
+      "id": "south",
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        5.4,
+        0.0
+      ],
+      "thickness": 0.18,
+      "openings": []
+    },
+    {
+      "id": "west",
+      "start": [
+        0.0,
+        0.0
+      ],
+      "end": [
+        0.0,
+        4.6
+      ],
+      "thickness": 0.18,
+      "openings": []
+    },
+    {
+      "id": "east",
+      "start": [
+        5.4,
+        0.0
+      ],
+      "end": [
+        5.4,
+        4.6
+      ],
+      "thickness": 0.18,
+      "openings": [
+        {
+          "kind": "doorway",
+          "start": 0.8,
+          "end": 1.8,
+          "sill": 0.0,
+          "top": 2.35
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "oak_desk",
+      "category": "desk",
+      "xy": [
+        2.7,
+        3.3
+      ],
+      "size": [
+        1.6,
+        0.75,
+        0.76
+      ],
+      "yaw_deg": -90,
+      "base_z": 0.0,
+      "caption": "desk: minimalist solid pale-oak writing desk with tapered legs and a matte timber top"
+    },
+    {
+      "id": "desk_chair",
+      "category": "chair",
+      "xy": [
+        2.7,
+        2.35
+      ],
+      "size": [
+        0.58,
+        0.58,
+        0.84
+      ],
+      "yaw_deg": 90,
+      "base_z": 0.0,
+      "caption": "chair: cognac saddle-leather task chair on a slim brushed-steel base"
+    },
+    {
+      "id": "wall_bookshelf",
+      "category": "bookshelf",
+      "xy": [
+        0.42,
+        2.5
+      ],
+      "size": [
+        0.42,
+        1.8,
+        2.1
+      ],
+      "yaw_deg": 0,
+      "base_z": 0.0,
+      "caption": "bookshelf: tall open walnut bookcase filled with art monographs and ceramic vessels"
+    }
+  ],
+  "camera": {
+    "frames": 158,
+    "fps": 24,
+    "hfov_deg": 74,
+    "clearance_m": 0.11,
+    "keyframes": [
+      {
+        "t": 0.0,
+        "position": [
+          4.2,
+          1.1,
+          1.48
+        ],
+        "yaw_deg": 132.0,
+        "pitch_deg": -3.0
+      },
+      {
+        "t": 0.5,
+        "position": [
+          3.3,
+          1.5,
+          1.46
+        ],
+        "yaw_deg": 116.0,
+        "pitch_deg": -4.0
+      },
+      {
+        "t": 1.0,
+        "position": [
+          2.1,
+          1.7,
+          1.44
+        ],
+        "yaw_deg": 88.0,
+        "pitch_deg": -5.0
+      }
+    ]
+  }
+}

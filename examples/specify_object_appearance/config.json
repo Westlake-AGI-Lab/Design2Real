@@ -1,0 +1,143 @@
+{
+  "frames": 158,
+  "window": 90,
+  "overlap": 22,
+  "global_prompt": "An empty sunlit Scandinavian utility studio. Continuous opaque warm sage-chalk lime plaster walls above a pale limestone skirting, honed cream stone floor tiles, and soft morning daylight entering only through the measured oak casements on the left.",
+  "seed": 56409,
+  "fps": 24,
+  "anchor_mode": "single-photo",
+  "reference_allowlist": {
+    "0": [
+      47,
+      67,
+      68,
+      69
+    ],
+    "1": [
+      47
+    ]
+  },
+  "explicit_reference_windows": {
+    "0": [
+      47,
+      67,
+      68,
+      69
+    ],
+    "1": [
+      47
+    ]
+  },
+  "generated_recall_labels": {
+    "0": [],
+    "1": []
+  },
+  "architectural_reads": {
+    "0": {
+      "windows": [
+        0
+      ],
+      "owner_labels": [
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "reference": {
+        "label": 190,
+        "category": "wall",
+        "object_id": "opaque-sage-chalk-plaster",
+        "source": "registered_opening_architecture",
+        "caption": "Continuous solid opaque warm sage-chalk mineral plaster wall above pale limestone skirting; unbroken and windowless across the alcove.",
+        "prepared_image": "materials/arch_w0_img.png",
+        "prepared_mask": "materials/arch_w0_mask.png"
+      },
+      "rgb_sha256": "5ef82f2ceeadbd704d78a12d530d2e4aa93f3f30531ce6dcf921f00e983f2525",
+      "mask_sha256": "fdad24e0f7ec3f796112434e043b4e37fddf2e9e91bd241cf2063b8d2515fdad"
+    },
+    "1": {
+      "windows": [
+        1
+      ],
+      "owner_labels": [
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "reference": {
+        "label": 190,
+        "category": "wall",
+        "object_id": "opaque-sage-chalk-plaster",
+        "source": "registered_opening_architecture",
+        "caption": "Continuous solid opaque warm sage-chalk mineral plaster wall above pale limestone skirting; unbroken and windowless across the alcove.",
+        "prepared_image": "materials/arch_w0_img.png",
+        "prepared_mask": "materials/arch_w0_mask.png"
+      },
+      "rgb_sha256": "5ef82f2ceeadbd704d78a12d530d2e4aa93f3f30531ce6dcf921f00e983f2525",
+      "mask_sha256": "fdad24e0f7ec3f796112434e043b4e37fddf2e9e91bd241cf2063b8d2515fdad"
+    }
+  },
+  "architecture_prompts": {
+    "0": "<Picture {}> supplies the continuous solid opaque sage-chalk plaster wall across the display bay.",
+    "1": "<Picture {}> supplies the continuous solid opaque sage-chalk plaster wall across the display bay."
+  },
+  "shell_prompt_windows": {
+    "0": "An empty sunlit Scandinavian utility studio. Continuous opaque warm sage-chalk lime plaster walls above a pale limestone skirting, honed cream stone floor tiles, and soft morning daylight entering only through the measured oak casements on the left.",
+    "1": "An enclosed sunlit Scandinavian room. Between two tall pale white oak wardrobes is a wide sage-chalk plaster alcove with honed cream limestone floor tiles and one high floating oak shelf on the upper wall. Soft daylight from the left."
+  },
+  "local_prompt_windows": {
+    "0": {
+      "47": "washing machine: one freestanding dark matte charcoal-graphite metal appliance with a flat bare dark graphite top and clean unlabelled dark graphite sides and front, without any stickers or badges. Reproduce the exact dark gunmetal finish, smoked-black circular glass front door, centered dark rotary knob, dark recessed top-left pull, dark top-right touch panel, and four low dark feet visible in its product image. The freestanding unit fits entirely within this box.",
+      "64": "cabinet: a tall built-in floor-to-ceiling pale white oak wardrobe with flat slab doors and slim brass pulls, flush to the rear wall; solid timber joinery.",
+      "65": "cabinet: a tall built-in floor-to-ceiling pale white oak wardrobe with flat slab doors and slim brass pulls, flush to the rear wall; solid timber joinery.",
+      "50": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "51": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "52": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "54": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "55": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "56": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "57": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "59": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "60": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "61": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "62": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "63": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless."
+    },
+    "1": {
+      "47": "washing machine: one freestanding dark matte charcoal-graphite metal appliance with a flat bare dark graphite top and clean unlabelled dark graphite sides and front, without any stickers or badges. Reproduce the exact dark gunmetal finish, smoked-black circular glass front door, centered dark rotary knob, dark recessed top-left pull, dark top-right touch panel, and four low dark feet visible in its product image. The freestanding unit fits entirely within this box.",
+      "64": "cabinet: a tall built-in floor-to-ceiling pale white oak wardrobe with flat slab doors and slim brass pulls, flush to the rear wall; solid timber joinery.",
+      "65": "cabinet: a tall built-in floor-to-ceiling pale white oak wardrobe with flat slab doors and slim brass pulls, flush to the rear wall; solid timber joinery.",
+      "50": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "51": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "52": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "54": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "55": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "56": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "57": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "59": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "60": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "61": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "62": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless.",
+      "63": "wall: continuous solid opaque warm sage-chalk mineral plaster wall from floor skirting to ceiling; completely windowless."
+    }
+  },
+  "photo": "photo.png",
+  "refs_file": "refs_graphite.json"
+}

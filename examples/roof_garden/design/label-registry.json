@@ -1,0 +1,20 @@
+{
+  "floor_0": 1,
+  "ceiling_0": 2,
+  "north_coping": 3,
+  "east_coping": 4,
+  "west_coping": 5,
+  "potting_shed": 6,
+  "olive": 7,
+  "long_bed": 8,
+  "slatted_seat": 9,
+  "near_bed": 10,
+  "building0": 11,
+  "building1": 12,
+  "building2": 13,
+  "building3": 14,
+  "building4": 15,
+  "building5": 16,
+  "building6": 17,
+  "tank": 18
+}

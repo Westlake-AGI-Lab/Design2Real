@@ -1,0 +1,253 @@
+{
+  "frames": 294,
+  "window": 90,
+  "overlap": 22,
+  "global_prompt": "An empty Murano glass studio adjoining a stone polishing room. The walls are completely solid pearl-grey limewash around the measured windows and two doors; pale blue morning light across old warm cork flooring.",
+  "seed": 49501,
+  "anchor_mode": "single-photo",
+  "reference_allowlist": {
+    "0": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      60
+    ],
+    "1": [
+      73
+    ],
+    "2": [
+      52
+    ],
+    "3": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      59
+    ]
+  },
+  "explicit_reference_windows": {
+    "0": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      60
+    ],
+    "1": [
+      73
+    ],
+    "2": [
+      52
+    ],
+    "3": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      59
+    ]
+  },
+  "generated_recall_labels": {
+    "0": [],
+    "1": [],
+    "2": [],
+    "3": []
+  },
+  "opening_object_reference_ids": [
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "architectural_reads": {
+    "0": {
+      "windows": [
+        0
+      ],
+      "owner_labels": [
+        56,
+        57,
+        58,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "reference": {
+        "label": 110,
+        "category": "wall",
+        "object_id": "masonry-corner",
+        "source": "registered_opening_architecture",
+        "caption": "The limewashed corner of the full-height solid divider. The lighter face and its adjoining darker rear wall are flat, dry, opaque and uninterrupted.",
+        "prepared_image": "materials/arch_w0_img.png",
+        "prepared_mask": "materials/arch_w0_mask.png"
+      },
+      "rgb_sha256": "8e894edd0dd478584c0d1e8342a6424bde6794e432a0185b54347b559e53797d",
+      "mask_sha256": "d76adb6b9cbc622715396d7add32a03cae8ddd080578bca0d80009aed8c3d55a"
+    },
+    "2": {
+      "windows": [
+        2
+      ],
+      "owner_labels": [
+        53,
+        56,
+        57,
+        58,
+        59,
+        60,
+        66,
+        67,
+        68,
+        69
+      ],
+      "reference": {
+        "label": 110,
+        "object_id": "registered-studio-corner",
+        "category": "architecture",
+        "caption": "The original light-grey corner with its flat slab ceiling and two separate large rectangular black-steel casements. Straight head rails and square corners enclose each window. Cool grey daylight on plain plaster.",
+        "source": "registered_opening_architecture",
+        "prepared_image": "materials/arch_w2_img.png",
+        "prepared_mask": "materials/arch_w2_mask.png"
+      },
+      "rgb_sha256": "255ed18ac15a28f2d957d0feec5811396e1ab387d615a237bacd645fb6e70352",
+      "mask_sha256": "c08a3616fada98ed72ff2784e8c752ac380270ca1dc7de7cf748413fd7dbea2a"
+    },
+    "3": {
+      "windows": [
+        3
+      ],
+      "owner_labels": [
+        53,
+        56,
+        57,
+        58,
+        59,
+        60,
+        66,
+        67,
+        68,
+        69
+      ],
+      "reference": {
+        "label": 110,
+        "object_id": "registered-studio-corner",
+        "category": "architecture",
+        "caption": "The original light-grey corner with its flat slab ceiling and two separate large rectangular black-steel casements. Straight head rails and square corners enclose each window. Cool grey daylight on plain plaster.",
+        "source": "registered_opening_architecture",
+        "prepared_image": "materials/arch_w2_img.png",
+        "prepared_mask": "materials/arch_w2_mask.png"
+      },
+      "rgb_sha256": "255ed18ac15a28f2d957d0feec5811396e1ab387d615a237bacd645fb6e70352",
+      "mask_sha256": "c08a3616fada98ed72ff2784e8c752ac380270ca1dc7de7cf748413fd7dbea2a"
+    },
+    "1": {
+      "windows": [
+        1
+      ],
+      "owner_labels": [
+        56,
+        57,
+        58,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "reference": {
+        "label": 110,
+        "category": "wall",
+        "object_id": "masonry-corner",
+        "source": "registered_opening_architecture",
+        "caption": "The limewashed corner of the full-height solid divider. The lighter face and its adjoining darker rear wall are flat, dry, opaque and uninterrupted.",
+        "prepared_image": "materials/arch_w1_img.png",
+        "prepared_mask": "materials/arch_w1_mask.png"
+      },
+      "rgb_sha256": "459048de0922f8d111c6011b68fb012d4d853201fff6ff812fd339ba260a42c4",
+      "mask_sha256": "2cdf11b207733aa1f75a893484b60560632d6e5ecebdb21c4f9199485ced6c83"
+    }
+  },
+  "architecture_prompts": {
+    "0": "The wall reference <Picture {}> shows the actual orientation of the opaque plaster corner, with openings and furnishings left grey. Hold its measured perspective. The full-height foreground plane stays unbroken until its outside edge passes the extreme right of the camera.",
+    "2": "<Picture {}> restores the original window-and-wall corner to its registered surfaces, including the level ceiling edge and the straight rectangular window heads.",
+    "3": "<Picture {}> restores the original window-and-wall corner to its registered surfaces, including the level ceiling edge and the straight rectangular window heads.",
+    "1": "The wall reference <Picture {}> shows the actual orientation of the opaque plaster corner, with openings and furnishings left grey. Hold its measured perspective. The full-height foreground plane stays unbroken until its outside edge passes the extreme right of the camera."
+  },
+  "shell_prompt_windows": {
+    "0": "An empty enclosed glass studio, cork floors and plain warm taupe plaster closed to the ceiling. As the camera turns, the casement disappears off the left edge. For the middle of the turn the view is almost entirely a bare L-shaped plaster corner, two broad unbroken surfaces. The polishing room first becomes visible as a thin strip on the extreme right and then grows into view. The even soft light gives solid corners a sharp, honest edge.",
+    "1": "An empty enclosed glass studio, cork floors and plain warm taupe plaster closed to the ceiling. As the camera turns, the casement disappears off the left edge. For the middle of the turn the view is almost entirely a bare L-shaped plaster corner, two broad unbroken surfaces. The polishing room first becomes visible as a thin strip on the extreme right and then grows into view. The even soft light gives solid corners a sharp, honest edge.",
+    "2": "An empty two-room twentieth-century glass workshop in cool overcast daylight. The flat horizontal plaster ceiling meets pale pearl-grey walls at crisp right angles. Every measured window is rectangular, with a straight lintel, level sill and black steel mullions. Solid unadorned grey wall fills the entire space outside the designated rectangular door or window. Neutral daylight falls evenly across the natural cork floor.",
+    "3": "An empty two-room twentieth-century glass workshop in cool overcast daylight. The flat horizontal plaster ceiling meets pale pearl-grey walls at crisp right angles. Every measured window is rectangular, with a straight lintel, level sill and black steel mullions. Solid unadorned grey wall fills the entire space outside the designated rectangular door or window. Neutral daylight falls evenly across the natural cork floor."
+  },
+  "local_prompt_windows": {
+    "0": {
+      "53": "ceiling: a single level, smooth light-grey horizontal plane with a straight square junction to the masonry walls",
+      "55": "ceiling: a single level, smooth light-grey horizontal plane with a straight square junction to the masonry walls",
+      "59": "window: the only divided casement remaining on the far left during the turn. Metal surround and soft daylight stop exactly at its outer frame. Solid plaster extends to the right.",
+      "63": "window: one wide rectangular industrial casement with four straight sides, square upper corners, straight black steel mullions and clear cool daylight onto the canal",
+      "68": "window: one wide rectangular industrial casement with four straight sides, square upper corners, straight black steel mullions and clear cool daylight onto the canal",
+      "78": "wall: broad windowless plaster divider with an extremely thin blue-grey shaded return on its right edge. It blocks the workroom from view. It has no recess, doorway, arch, slit or window through the middle of its face. The flat mineral finish continues completely to the floor and ceiling.",
+      "73": "wall: an uninterrupted wall of opaque plaster, perpendicular to the large dividing wall, opposite the camera in the polishing room. Soft reflected light; the face closes the full height of the room.",
+      "60": "wall: the solid, windowless section beside the northern casement. Uninterrupted cool taupe plaster from ceiling to floor. Its closed inside corner receives soft side light. A blank plaster face occupies this entire rectangle."
+    },
+    "1": {
+      "53": "ceiling: a single level, smooth light-grey horizontal plane with a straight square junction to the masonry walls",
+      "55": "ceiling: a single level, smooth light-grey horizontal plane with a straight square junction to the masonry walls",
+      "59": "window: the only divided casement remaining on the far left during the turn. Metal surround and soft daylight stop exactly at its outer frame. Solid plaster extends to the right.",
+      "63": "window: one wide rectangular industrial casement with four straight sides, square upper corners, straight black steel mullions and clear cool daylight onto the canal",
+      "68": "window: one wide rectangular industrial casement with four straight sides, square upper corners, straight black steel mullions and clear cool daylight onto the canal",
+      "78": "wall: broad windowless plaster divider with an extremely thin blue-grey shaded return on its right edge. It blocks the workroom from view. It has no recess, doorway, arch, slit or window through the middle of its face. The flat mineral finish continues completely to the floor and ceiling.",
+      "73": "wall: an uninterrupted wall of opaque plaster, perpendicular to the large dividing wall, opposite the camera in the polishing room. Soft reflected light; the face closes the full height of the room.",
+      "60": "wall: the solid, windowless section beside the northern casement. Uninterrupted cool taupe plaster from ceiling to floor. Its closed inside corner receives soft side light. A blank plaster face occupies this entire rectangle."
+    },
+    "2": {
+      "53": "ceiling: a single level, smooth light-grey horizontal plane with a straight square junction to the masonry walls",
+      "55": "ceiling: a single level, smooth light-grey horizontal plane with a straight square junction to the masonry walls",
+      "59": "window: one wide rectangular industrial casement with four straight sides, square upper corners, straight black steel mullions and clear cool daylight onto the canal",
+      "63": "window: one wide rectangular industrial casement with four straight sides, square upper corners, straight black steel mullions and clear cool daylight onto the canal",
+      "68": "window: one wide rectangular industrial casement with four straight sides, square upper corners, straight black steel mullions and clear cool daylight onto the canal"
+    },
+    "3": {
+      "53": "ceiling: a single level, smooth light-grey horizontal plane with a straight square junction to the masonry walls",
+      "55": "ceiling: a single level, smooth light-grey horizontal plane with a straight square junction to the masonry walls",
+      "59": "window: one wide rectangular industrial casement with four straight sides, square upper corners, straight black steel mullions and clear cool daylight onto the canal",
+      "63": "window: one wide rectangular industrial casement with four straight sides, square upper corners, straight black steel mullions and clear cool daylight onto the canal",
+      "68": "window: one wide rectangular industrial casement with four straight sides, square upper corners, straight black steel mullions and clear cool daylight onto the canal"
+    }
+  },
+  "photo": "photo.png",
+  "refs_file": "refs.json"
+}

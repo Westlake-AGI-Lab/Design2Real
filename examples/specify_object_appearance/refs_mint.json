@@ -1,0 +1,27 @@
+[
+  {
+    "label": 47,
+    "image": "materials/ref_47_mint.png",
+    "mask": "materials/ref_47_mint_mask.png"
+  },
+  {
+    "label": 67,
+    "image": "materials/ref_67.png",
+    "mask": "materials/ref_67_mask.png"
+  },
+  {
+    "label": 68,
+    "image": "materials/ref_68.png",
+    "mask": "materials/ref_68_mask.png"
+  },
+  {
+    "label": 69,
+    "image": "materials/ref_69.png",
+    "mask": "materials/ref_69_mask.png"
+  },
+  {
+    "label": 71,
+    "image": "materials/ref_71.png",
+    "mask": "materials/ref_71_mask.png"
+  }
+]

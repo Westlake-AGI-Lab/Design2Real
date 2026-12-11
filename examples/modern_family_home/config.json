@@ -1,0 +1,300 @@
+{
+  "frames": 294,
+  "window": 90,
+  "overlap": 22,
+  "global_prompt": "An empty contemporary open-plan family home interior. Smooth matte warm-white architectural plaster walls, natural honey-oak wide-plank flooring, a central plaster partition with wide open portals, and crisp daylight entering through black-mullioned garden windows. All walls outside the measured windows and portals are solid opaque plaster.",
+  "seed": 41827,
+  "fps": 24,
+  "anchor_mode": "single-photo",
+  "reference_allowlist": {
+    "0": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "1": [
+      37,
+      28,
+      29,
+      36,
+      30,
+      31
+    ],
+    "2": [],
+    "3": []
+  },
+  "explicit_reference_windows": {
+    "0": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "1": [
+      37,
+      28,
+      29,
+      36,
+      30,
+      31
+    ],
+    "2": [],
+    "3": []
+  },
+  "architectural_reads": {
+    "0": {
+      "windows": [
+        0
+      ],
+      "owner_labels": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "reference": {
+        "label": 190,
+        "category": "wall",
+        "object_id": "opaque-warm-white-plaster",
+        "source": "registered_opening_architecture",
+        "caption": "Continuous opaque matte warm-white architectural plaster wall; completely closed and windowless outside the measured window frames and portals.",
+        "prepared_image": "materials/arch_w0_img.png",
+        "prepared_mask": "materials/arch_w0_mask.png"
+      },
+      "rgb_sha256": "806b195a1a314ccb9e3b7b62f299273b030ebeaa701de5b3f205bf9d898b4a54",
+      "mask_sha256": "9e1c95cb8251abb9e0414fe77525478e8802309833ea1e89e37faff915f5627b"
+    },
+    "1": {
+      "windows": [
+        1
+      ],
+      "owner_labels": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "reference": {
+        "label": 190,
+        "category": "wall",
+        "object_id": "opaque-warm-white-plaster",
+        "source": "registered_opening_architecture",
+        "caption": "Continuous opaque matte warm-white architectural plaster wall; completely closed and windowless outside the measured window frames and portals.",
+        "prepared_image": "materials/arch_w0_img.png",
+        "prepared_mask": "materials/arch_w0_mask.png"
+      },
+      "rgb_sha256": "806b195a1a314ccb9e3b7b62f299273b030ebeaa701de5b3f205bf9d898b4a54",
+      "mask_sha256": "9e1c95cb8251abb9e0414fe77525478e8802309833ea1e89e37faff915f5627b"
+    },
+    "2": {
+      "windows": [
+        2
+      ],
+      "owner_labels": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "reference": {
+        "label": 190,
+        "category": "wall",
+        "object_id": "opaque-warm-white-plaster",
+        "source": "registered_opening_architecture",
+        "caption": "Continuous opaque matte warm-white architectural plaster wall; completely closed and windowless outside the measured window frames and portals.",
+        "prepared_image": "materials/arch_w0_img.png",
+        "prepared_mask": "materials/arch_w0_mask.png"
+      },
+      "rgb_sha256": "806b195a1a314ccb9e3b7b62f299273b030ebeaa701de5b3f205bf9d898b4a54",
+      "mask_sha256": "9e1c95cb8251abb9e0414fe77525478e8802309833ea1e89e37faff915f5627b"
+    },
+    "3": {
+      "windows": [
+        3
+      ],
+      "owner_labels": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "reference": {
+        "label": 190,
+        "category": "wall",
+        "object_id": "opaque-warm-white-plaster",
+        "source": "registered_opening_architecture",
+        "caption": "Continuous opaque matte warm-white architectural plaster wall; completely closed and windowless outside the measured window frames and portals.",
+        "prepared_image": "materials/arch_w0_img.png",
+        "prepared_mask": "materials/arch_w0_mask.png"
+      },
+      "rgb_sha256": "806b195a1a314ccb9e3b7b62f299273b030ebeaa701de5b3f205bf9d898b4a54",
+      "mask_sha256": "9e1c95cb8251abb9e0414fe77525478e8802309833ea1e89e37faff915f5627b"
+    }
+  },
+  "architecture_prompts": {
+    "0": "<Picture {}> supplies the continuous opaque matte warm-white plaster finish for every solid wall and partition pier.",
+    "1": "<Picture {}> supplies the continuous opaque matte warm-white plaster finish for every solid wall and partition pier.",
+    "2": "<Picture {}> supplies the continuous opaque matte warm-white plaster finish for every solid wall and partition pier.",
+    "3": "<Picture {}> supplies the continuous opaque matte warm-white plaster finish for every solid wall and partition pier."
+  },
+  "local_prompt_windows": {
+    "0": {
+      "5": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "6": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "7": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "9": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "10": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "11": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "13": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "14": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "15": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "16": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "18": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "19": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "20": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "21": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "22": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "23": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "24": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "25": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "26": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "27": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows."
+    },
+    "1": {
+      "5": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "6": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "7": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "9": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "10": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "11": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "13": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "14": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "15": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "16": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "18": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "19": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "20": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "21": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "22": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "23": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "24": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "25": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "26": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "27": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "37": "bookshelf: one open warm honey-oak bookcase with thick solid oak uprights and shelves, holding rows of colourful hardcover books and a few small ceramics; the same oak bookcase as in the opening photograph."
+    },
+    "2": {
+      "5": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "6": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "7": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "9": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "10": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "11": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "13": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "14": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "15": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "16": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "18": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "19": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "20": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "21": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "22": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "23": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "24": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "25": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "26": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "27": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "37": "bookshelf: one open warm honey-oak bookcase with thick solid oak uprights and shelves, holding rows of colourful hardcover books and a few small ceramics; the same oak bookcase as in the opening photograph."
+    },
+    "3": {
+      "5": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "6": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "7": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "9": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "10": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "11": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "13": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "14": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "15": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "16": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "18": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "19": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "20": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "21": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "22": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "23": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "24": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "25": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "26": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "27": "wall: continuous solid opaque matte warm-white architectural plaster wall to the ceiling; completely closed except at measured portals and black-framed windows.",
+      "37": "bookshelf: one open warm honey-oak bookcase with thick solid oak uprights and shelves, holding rows of colourful hardcover books and a few small ceramics; the same oak bookcase as in the opening photograph."
+    }
+  },
+  "photo": "photo.png",
+  "refs_file": "refs.json"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "label": 47,
+    "image": "materials/ref_47.png",
+    "mask": "materials/ref_47_mask.png"
+  },
+  {
+    "label": 48,
+    "image": "materials/ref_48.png",
+    "mask": "materials/ref_48_mask.png"
+  },
+  {
+    "label": 49,
+    "image": "materials/ref_49.png",
+    "mask": "materials/ref_49_mask.png"
+  },
+  {
+    "label": 50,
+    "image": "materials/ref_50.png",
+    "mask": "materials/ref_50_mask.png"
+  },
+  {
+    "label": 51,
+    "image": "materials/ref_51.png",
+    "mask": "materials/ref_51_mask.png"
+  },
+  {
+    "label": 52,
+    "image": "materials/ref_52.png",
+    "mask": "materials/ref_52_mask.png"
+  },
+  {
+    "label": 59,
+    "image": "materials/ref_59.png",
+    "mask": "materials/ref_59_mask.png"
+  },
+  {
+    "label": 60,
+    "image": "materials/ref_60.png",
+    "mask": "materials/ref_60_mask.png"
+  },
+  {
+    "label": 73,
+    "image": "materials/ref_60.png",
+    "mask": "materials/ref_60_mask.png"
+  }
+]

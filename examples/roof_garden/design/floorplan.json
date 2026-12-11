@@ -1,0 +1,242 @@
+{
+  "schema": "floorplan-preview.plan.v1",
+  "case_id": "d2r_long_roof-nursery",
+  "title": "Roof garden",
+  "source": "Independently dimensioned design and authored continuous route.",
+  "units": "metres",
+  "height": 4.0,
+  "style": "An open-air urban rooftop at the end of summer. The open sky is hazy pale blue. A paved pedestrian strip runs over the roof. Low solid masonry parapets form the boundaries. The afternoon sun falls from the left.",
+  "rooms": [
+    [
+      "Planted roof",
+      [
+        0,
+        0,
+        12,
+        9
+      ]
+    ]
+  ],
+  "floors": [
+    [
+      0,
+      0,
+      12,
+      9
+    ]
+  ],
+  "walls": [],
+  "objects": [
+    {
+      "id": "north_coping",
+      "category": "parapet",
+      "xy": [
+        6.0,
+        8.88
+      ],
+      "size": [
+        12,
+        0.24,
+        1.1
+      ],
+      "yaw_deg": 0,
+      "base_z": 0,
+      "caption": "parapet: a continuous low, solid buff brick parapet finished with a cream stone coping"
+    },
+    {
+      "id": "east_coping",
+      "category": "parapet",
+      "xy": [
+        11.89,
+        4.45
+      ],
+      "size": [
+        0.22,
+        8.9,
+        1.1
+      ],
+      "yaw_deg": 0,
+      "base_z": 0,
+      "caption": "parapet: a solid buff brick parapet with a thick cream cap at waist height"
+    },
+    {
+      "id": "west_coping",
+      "category": "parapet",
+      "xy": [
+        0.12,
+        4.45
+      ],
+      "size": [
+        0.24,
+        8.9,
+        1.1
+      ],
+      "yaw_deg": 0,
+      "base_z": 0,
+      "caption": "parapet: a solid honey colored masonry parapet with straight level coping"
+    },
+    {
+      "id": "potting_shed",
+      "category": "garden shed",
+      "xy": [
+        2.5,
+        7.25
+      ],
+      "size": [
+        3.2,
+        2.56,
+        2.78
+      ],
+      "yaw_deg": 0,
+      "base_z": 0,
+      "caption": "garden shed: a small weathered red brick stairhouse, flat dark zinc roof, closed sage-painted door on the right and a small rectangular metal window on the left of its front"
+    },
+    {
+      "id": "olive",
+      "category": "planted olive",
+      "xy": [
+        5.18,
+        6.27
+      ],
+      "size": [
+        1.87,
+        1.82,
+        2.54
+      ],
+      "yaw_deg": 0,
+      "base_z": 0,
+      "caption": "planted olive: a sun-warmed terracotta planter with one mature clipped olive, a raised trunk and loose silver-green narrow leaves"
+    },
+    {
+      "id": "long_bed",
+      "category": "planting bed",
+      "xy": [
+        8.6,
+        7.7
+      ],
+      "size": [
+        3.69,
+        1.03,
+        0.99
+      ],
+      "yaw_deg": -4,
+      "base_z": 0,
+      "caption": "planting bed: a long dark terracotta trough of feathery tawny fountain grasses and green rosemary"
+    },
+    {
+      "id": "slatted_seat",
+      "category": "garden bench",
+      "xy": [
+        8.08,
+        5.52
+      ],
+      "size": [
+        2.63,
+        0.7,
+        0.92
+      ],
+      "yaw_deg": -8,
+      "base_z": 0,
+      "caption": "garden bench: a broad freestanding cedar slat garden bench with a wooden back and dark green metal underframe, facing the paved walk"
+    },
+    {
+      "id": "near_bed",
+      "category": "planting bed",
+      "xy": [
+        1.45,
+        3.6
+      ],
+      "size": [
+        1.72,
+        1.01,
+        0.87
+      ],
+      "yaw_deg": -8,
+      "base_z": 0,
+      "caption": "planting bed: a low rusty terracotta trough packed with flowering pale sage and tiny mauve verbena beside the stairhouse"
+    }
+  ],
+  "camera": {
+    "frames": 158,
+    "fps": 24,
+    "hfov_deg": 75,
+    "clearance_m": 0.11,
+    "keyframes": [
+      {
+        "t": 0.0,
+        "position": [
+          3.25,
+          1.59,
+          1.48
+        ],
+        "yaw_deg": 66,
+        "pitch_deg": -0.7
+      },
+      {
+        "t": 0.1464968152866242,
+        "position": [
+          3.58,
+          2.03,
+          1.48
+        ],
+        "yaw_deg": 63,
+        "pitch_deg": -1.2
+      },
+      {
+        "t": 0.33121019108280253,
+        "position": [
+          4.17,
+          2.6,
+          1.44
+        ],
+        "yaw_deg": 51,
+        "pitch_deg": -2.9
+      },
+      {
+        "t": 0.5159235668789809,
+        "position": [
+          4.98,
+          3.1,
+          1.42
+        ],
+        "yaw_deg": 37,
+        "pitch_deg": -4.7
+      },
+      {
+        "t": 0.6878980891719745,
+        "position": [
+          5.71,
+          3.25,
+          1.45
+        ],
+        "yaw_deg": 34,
+        "pitch_deg": -4.0
+      },
+      {
+        "t": 0.8535031847133758,
+        "position": [
+          6.25,
+          3.36,
+          1.48
+        ],
+        "yaw_deg": 45,
+        "pitch_deg": -1.2
+      },
+      {
+        "t": 1.0,
+        "position": [
+          6.73,
+          3.53,
+          1.51
+        ],
+        "yaw_deg": 60,
+        "pitch_deg": 1.1
+      }
+    ]
+  },
+  "tests": [
+    "Continuous camera clearance",
+    "Architectural scale",
+    "Visibility at physical room openings"
+  ]
+}

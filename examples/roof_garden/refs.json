@@ -1,0 +1,32 @@
+[
+  {
+    "label": 7,
+    "image": "materials/ref_7.png",
+    "mask": "materials/ref_7_mask.png"
+  },
+  {
+    "label": 6,
+    "image": "materials/ref_6.png",
+    "mask": "materials/ref_6_mask.png"
+  },
+  {
+    "label": 9,
+    "image": "materials/ref_9.png",
+    "mask": "materials/ref_9_mask.png"
+  },
+  {
+    "label": 8,
+    "image": "materials/ref_8.png",
+    "mask": "materials/ref_8_mask.png"
+  },
+  {
+    "label": 18,
+    "image": "materials/ref_18.png",
+    "mask": "materials/ref_18_mask.png"
+  },
+  {
+    "label": 3,
+    "image": "materials/ref_3.png",
+    "mask": "materials/ref_3_mask.png"
+  }
+]

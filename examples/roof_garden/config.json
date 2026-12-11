@@ -1,0 +1,48 @@
+{
+  "frames": 158,
+  "window": 90,
+  "overlap": 22,
+  "global_prompt": "An open-air urban rooftop at the end of summer. The open sky is hazy pale blue. A paved pedestrian strip runs over the roof. Low solid masonry parapets form the boundaries. The afternoon sun falls from the left.",
+  "seed": 37103,
+  "anchor_mode": "single-photo",
+  "reference_allowlist": {
+    "0": [
+      7,
+      6,
+      9,
+      8,
+      18,
+      3
+    ],
+    "1": [
+      7,
+      9,
+      8,
+      18,
+      3
+    ]
+  },
+  "explicit_reference_windows": {
+    "0": [
+      7,
+      6,
+      9,
+      8,
+      18,
+      3
+    ],
+    "1": [
+      7,
+      9,
+      8,
+      18,
+      3
+    ]
+  },
+  "generated_recall_labels": {
+    "0": [],
+    "1": []
+  },
+  "photo": "photo.png",
+  "refs_file": "refs.json"
+}
