@@ -5,23 +5,30 @@
 </p>
 
 <p align="center">
-  <a href="https://chenxi-song.github.io/design2real/"><img src="https://img.shields.io/badge/Project-Page-007ec6?logo=github&amp;logoColor=white" alt="Project Page"></a>
+  <a href="https://chenxi-song.github.io/design2real/"><img src="https://img.shields.io/badge/Project-Page-007ec6?logo=github&amp;logoColor=white" alt="Project Page"></a>&ensp;
   <a href="https://huggingface.co/Chenxis27/Design2Real"><img src="https://img.shields.io/badge/Hugging%20Face-Weights-ffce44?logo=huggingface&amp;logoColor=ffce44" alt="Model Weights on Hugging Face"></a>
 </p>
 
 <p align="center">
-  <img src="assets/teaser.gif" width="96%" alt="Design2Real walkthroughs">
+  <img src="assets/teaser.gif" width="100%" alt="Design2Real walkthroughs">
 </p>
 
 **Design2Real** turns a **structured floor plan** and a matching opening image into a photorealistic walkthrough video along a specified camera trajectory. You control the position, size and orientation of each piece of furniture. Reference images guide its appearance, and object memory helps preserve it when the camera returns.
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#walkthrough-examples">Examples</a> ·
+  <a href="#scene-and-camera-settings">Settings</a> ·
+  <a href="#citation">Cite</a>
+</p>
 
 ## Quick start
 
 ### Installation
 
-Use Bash on Linux x86-64 with Python 3.10, a CUDA 12.4-compatible NVIDIA driver and a C++17 compiler available as `c++`.
-
-We tested the examples on a single H200 with approximately 90 GiB of GPU memory usage. The pipeline automatically offloads inactive components to CPU memory. Allow about 146 GB of disk space for model weights, plus space for the environment and outputs.
+- Use Bash on Linux x86-64 with **Python 3.10**, a CUDA 12.4-compatible NVIDIA driver and a C++17 compiler available as `c++`.
+- We tested the examples on a single H200 with approximately **90 GiB** of GPU memory usage. The pipeline automatically offloads inactive components to CPU memory.
+- Allow about **146 GB** of disk space for model weights, plus space for the environment and outputs.
 
 ```bash
 git clone https://github.com/Westlake-AGI-Lab/Design2Real.git
@@ -46,9 +53,7 @@ The examples pair the [Design2Real adapter](https://huggingface.co/Chenxis27/Des
 python tools/download_weights.py
 ```
 
-To store the weights elsewhere, export `D2R_WEIGHTS_DIR` before downloading and keep it set for inference.
-
-The downloader checks the model files against pinned SHA-256 digests.
+To store the weights elsewhere, export `D2R_WEIGHTS_DIR` before downloading and keep it set for inference. The downloader checks the model files against pinned SHA-256 digests.
 
 | Component | Path under `weights/` |
 | --- | --- |
@@ -69,7 +74,7 @@ CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
   --case examples/roof_garden --out outputs/roof_garden
 ```
 
-Open `outputs/roof_garden/video.mp4` to see the 158-frame walkthrough. Each run also writes a storyboard, a `result.json` summary and per-window object bindings in `segments/`. Videos are silent, 1024 × 768 at 24 fps.
+> Open `outputs/roof_garden/video.mp4` to see the 158-frame walkthrough. Each run also writes a storyboard, a `result.json` summary and per-window object bindings in `segments/`. Videos are silent, 1024 × 768 at 24 fps.
 
 Modern Family Home uses object memory to save and reuse crops from earlier frames. Glass Studio uses supplied references from the opening view when the camera returns. Both walkthroughs run for 294 frames.
 
@@ -89,18 +94,22 @@ CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
   --out outputs/specify_object_appearance
 ```
 
-The command writes `graphite/video.mp4` and `mint/video.mp4` under the output directory. Choose `--variant graphite` or `--variant mint` to render one design.
+> The command writes `graphite/video.mp4` and `mint/video.mp4` under the output directory.<br>
+> Choose `--variant graphite` or `--variant mint` to render one design.
 
 ## Scene and camera settings
 
 Long trajectories use 90-frame windows spaced 68 frames apart. Each continuation keeps seven latent time steps covering the 22 shared frames. The decoded image at the start of the overlap anchors the next window. The model decodes the assembled latent sequence into one video.
 
-With `--memory auto`, the pipeline stores rectangular crops from generated frames under `memory/`. It can reuse a crop when the same object is visible in a later window. Inspect `generated_references` in each `segments/*/window.json` to find the source frames. Glass Studio schedules supplied references explicitly and disables generated crop retrieval. The `--memory off` switch disables automatic retrieval and keeps supplied references by default.
+With `--memory auto`, the pipeline stores rectangular crops from generated frames under `memory/`. It can reuse a crop when the same object is visible in a later window. Inspect `generated_references` in each `segments/*/window.json` to find the source frames.
+
+Glass Studio schedules supplied references explicitly and disables generated crop retrieval. The `--memory off` switch disables automatic retrieval and keeps supplied references by default.
 
 <details>
 <summary><strong>Build a custom scene</strong></summary>
 
 1. Copy and edit the [study template](examples/custom_room_template/floorplan.json). Use metres, Z up and a union of rectangular floor regions. Specify wall openings, oriented furniture boxes and camera keyframes from `t=0` to `t=1`. The builder checks camera clearance, furniture footprints and box collisions. Review any warnings about furniture overlapping walls. Choose 56 frames for a short clip or `90 + 68*k` frames for a walkthrough, with integer `k ≥ 0`.
+
 2. Build into a new directory. The command below uses the unmodified template.
 
 ```bash
@@ -110,6 +119,7 @@ python tools/build_scene.py --plan examples/custom_room_template/floorplan.json 
 The builder writes the plan preview and label registry to `design/`. In `scene/` it renders the 1024 × 768 DUVF geometry video and a separate 384 × 288 object-ID and depth pass. For edits, keep each object’s `id` and rebuild from the saved `design/floorplan.json` into a new directory. It carries the label registry, including retired labels. To edit a separate plan, pass `--registry workspace/my_scene/design/label-registry.json`.
 
 3. Add a matching 1024 × 768 image at `workspace/my_scene/photo.png`. In `config.json`, use `global_prompt` for the empty room, finishes and lighting. Put furniture descriptions in each object's `caption` in the plan. To reduce semantic interference between objects, this release uses each object's projected box coverage to gate direct attention to both its text and reference image tokens.
+
 4. Optionally add `workspace/my_scene/refs.json`. Use the object’s `id` from the plan, or its numeric `label` from `design/label-registry.json`. Image paths are relative to the JSON file. A mask uses white for the object and black for the background. Omit the mask to use image alpha or the full photograph.
 
 ```json
