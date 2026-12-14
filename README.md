@@ -110,7 +110,10 @@ With `--memory auto`, the pipeline stores rectangular crops from generated frame
 Glass Studio schedules supplied references explicitly and disables generated crop retrieval. The `--memory off` switch disables automatic retrieval and keeps supplied references by default.
 
 <p align="center">
-  <img src="assets/glass-studio.jpg" width="100%" alt="Glass Studio walkthrough from the purple vase and brass lamp to the workbench and back to the same corner.">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/glass-studio-mobile.jpg">
+    <img src="assets/glass-studio.jpg" width="100%" alt="Close-ups of the brass lamp, purple glass vase and velvet stool in the opening and return frames of Glass Studio.">
+  </picture>
 </p>
 
 <details>
