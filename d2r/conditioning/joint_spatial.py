@@ -38,18 +38,11 @@ def validate_spatial_values(values, *, rollout_history=0):
     native = dict(values, native_joint_version=torch.tensor(1, dtype=torch.int64),
                   native_ref_labels=values["ref_labels"])
     history_marker = values.get('rollout_locked_latents')
-    if rollout_history:
-        if (not isinstance(history_marker, torch.Tensor) or history_marker.dtype != torch.int64
-                or history_marker.ndim or int(history_marker) != rollout_history
-                or not 1 <= rollout_history < int(values['target_shape'][2])
-                or any(key in values for key in ('target','clean_video','quality_roi_loss_occupancy'))):
-            raise ValueError('Rollout requires its actual locked prefix and inference-only geometry')
-    elif history_marker is not None:
-        raise ValueError('Rollout conditions require an explicit inference history length')
-    validate_native_values(native, max_references=63 if rollout_history else 8)
-    if not rollout_history:
-        from .quality_supervision import validate_quality_values
-        validate_quality_values(values)
+    if (not isinstance(history_marker, torch.Tensor) or history_marker.dtype != torch.int64
+            or history_marker.ndim or int(history_marker) != rollout_history
+            or rollout_history not in (1, 7)):
+        raise ValueError("Expected the actual inference prefix length (1 or 7)")
+    validate_native_values(native, max_references=7)
     width = values["prompt_embeds"].shape[1]
     labels = values["object_labels"]
     if (labels.dtype != torch.int64 or len(labels) > 63 or labels.unique().numel() != len(labels)):
@@ -76,7 +69,7 @@ def load_joint_spatial_conditions(values, *, device="cpu", selected=None, enable
 
     validate_joint_presentation(values)
     native = validate_spatial_values(values, rollout_history=rollout_history)
-    c = load_native_conditions(native, device=device, selected=selected, enabled=enabled, max_references=63 if rollout_history else 8)
+    c = load_native_conditions(native, device=device, selected=selected, enabled=enabled, max_references=7)
     c.values = values
     video = c.layout["video_indices"].cpu()
     text = c.layout["text_indices"].cpu()
@@ -120,8 +113,6 @@ def load_joint_spatial_conditions(values, *, device="cpu", selected=None, enable
         qwen_rows = text[start:end]
         source_rows = torch.cat((qwen_rows, vae_rows)).sort().values
         obj = labels.index(label)
-        if not rollout_history and occupancy[obj,:first].any():
-            raise ValueError('An extra ref object is already visible in the locked first target latent')
         regional_visual_spans.append((va, vb, obj))
         # Include the original joint-Qwen block and both vision delimiters.
         full_start,full_end=values['spatial_ref_qwen_full_spans'][slot].tolist()
@@ -134,7 +125,6 @@ def load_joint_spatial_conditions(values, *, device="cpu", selected=None, enable
         target_rows = target[keep]
         bindings.append(BindingObject(int(label), source_rows, target_rows,
                                       occupancy[obj].cpu()[keep].float()))
-    # Strictly unseen reference objects have zero first-latent coverage.
     # Preserve other objects' caption binding, including the first latent.
     target_coverage=coverage_bits(occupancy).clone()
     route=prepare_routing(int(c.layout['position_ids'].shape[0]),captions,
@@ -145,7 +135,7 @@ def load_joint_spatial_conditions(values, *, device="cpu", selected=None, enable
     c.spatial_routing=route
     c.native_reference_spacetime_gate=True
     c.binding_plan = validate_binding_plan(BindingPlan(
-        int(c.layout["position_ids"].shape[0]), target_start, target_count, locked_rows, tuple(bindings)), max_objects=63 if rollout_history else 8)
+        int(c.layout["position_ids"].shape[0]), target_start, target_count, locked_rows, tuple(bindings)), max_objects=7)
     # Keep legacy adapter parameters for serialization; native attention is
     # the only path from the regional source rows into the target.
     c.binding_enabled = False

@@ -3235,5 +3235,11 @@
     "Continuous camera clearance",
     "Architectural scale",
     "Visibility at physical room openings"
-  ]
+  ],
+  "surface_captions": {
+    "floor": "floor: aged ochre cork squares with small knots",
+    "ceiling": "ceiling: continuous solid ceiling of the interior",
+    "wall": "wall: opaque pearl-grey lime plaster; continuous opaque solid masonry to the ceiling; the wall surface is closed except where the measured door or window opens",
+    "window": "window: large thin bronze casement, daylight from a canal garden beyond the glass"
+  }
 }

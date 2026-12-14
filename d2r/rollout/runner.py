@@ -5,7 +5,6 @@ import gc
 import hashlib
 import json
 import re
-import shutil
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -13,7 +12,7 @@ from types import SimpleNamespace
 import numpy as np
 from PIL import Image
 import torch
-from safetensors.torch import load_file, save_file
+from safetensors.torch import load_file
 from diffusers import AutoencoderKLMiniMaxH3
 
 from d2r.config import (
@@ -25,7 +24,6 @@ from d2r.config import (
     SILENCE_ASSET,
 )
 from d2r.adapter.model import build_d2r_model, resolve_ckpt_files
-from d2r.conditioning import prompt_encode as ca1m_encode
 from d2r.conditioning.conditioning import encode as encode_window_conditions
 from d2r.conditioning.runtime import load_conditions, random_tensor
 from d2r.h3_runtime.loaders import load_conditioners
@@ -33,7 +31,7 @@ from d2r.h3_runtime.video_writer import decode_write
 from d2r.proxy.geometry import render as render_proxy_geometry
 from .memory import AppearanceMemory, external_refs
 from .plan import Plan
-from .rgb import write_window_rgb
+from .rgb import window_rgb
 from .sampling import sample_window
 from .still import encode_start
 
@@ -72,25 +70,20 @@ def write_json(path: Path, payload) -> None:
 
 
 def ensure_scene_proxy(case_dir: Path, out_dir: Path, workers: int = 8) -> Path:
-    """Ensure a rendered 3D proxy (`meta.json`, `proxy-geometry.npz`, `duvf/*.png`) exists without mutating read-only examples."""
-    for candidate in (case_dir / "scene", out_dir / "scene_proxy"):
-        if (candidate / "meta.json").is_file() and (candidate / "proxy-geometry.npz").is_file() and (candidate / "duvf/0000.png").is_file():
-            return candidate
-    meta_src = case_dir / "design/meta.json"
-    if not meta_src.is_file():
-        meta_src = case_dir / "meta.json"
-    if not meta_src.is_file():
-        raise FileNotFoundError(
-            f"Missing 3D proxy metadata in {case_dir}. Provide `design/meta.json` or run `python tools/build_scene.py` first."
-        )
-    meta = read_json(meta_src)
-    n_frames = len(meta["c2w"])
-    target_scene = out_dir / "scene_proxy"
-    print(f"[Proxy] Rendering {n_frames} DUVF & depth/owner frames on CPU ({workers} workers) -> {target_scene}", flush=True)
-    if target_scene.exists():
-        shutil.rmtree(target_scene)
-    render_proxy_geometry(meta_src, target_scene, n_frames, workers)
-    return target_scene
+    source = next((p for p in (case_dir / "design/meta.json", case_dir / "meta.json") if p.is_file()), None)
+    scene = case_dir / "scene"
+    if scene.exists():
+        if source:
+            expected = read_json(source)
+            expected["frames"] = len(expected["c2w"])
+            if expected != read_json(scene / "meta.json"):
+                raise ValueError("Proxy and design differ. Rebuild the scene into a new case.")
+        return scene
+    if source is None:
+        raise FileNotFoundError("Provide design/meta.json or build a scene with tools/build_scene.py")
+    target = out_dir / "scene_proxy"
+    render_proxy_geometry(source, target, len(read_json(source)["c2w"]), workers)
+    return target
 
 
 def validate_inputs(scene_dir: Path, photo_path: Path, frames: int, window: int, refs_path: Path | None):
@@ -111,7 +104,9 @@ def validate_inputs(scene_dir: Path, photo_path: Path, frames: int, window: int,
         raise ValueError("Proxy geometry contains an unregistered object label")
     if refs_path is not None:
         rows = read_json(refs_path)
-        labels = [int(r["label"]) for r in rows]
+        if any(type(r.get("label")) is not int or not r.get("image") for r in rows):
+            raise ValueError("Each reference requires an integer label and an image")
+        labels = [r["label"] for r in rows]
         if len(labels) != len(set(labels)) or not set(labels).issubset(objects):
             raise ValueError("Reference labels in refs.json must exist in meta.json and be unique")
         for row in rows:
@@ -120,8 +115,7 @@ def validate_inputs(scene_dir: Path, photo_path: Path, frames: int, window: int,
                     p = (refs_path.parent / row[k]).resolve()
                     with Image.open(p) as im:
                         im.verify()
-    props = [k for k, v in objects.items() if not v["structural"]]
-    return meta, owner, Plan(frames, window, owner, props)
+    return meta, owner, Plan(frames, window)
 
 
 def select_default_refs(bank: AppearanceMemory, external: dict, plan: Plan, win_idx: int) -> list[dict]:
@@ -171,15 +165,27 @@ def run_case(
 ) -> Path:
     case_dir = Path(case_dir).resolve()
     out_dir = Path(out_dir).resolve()
-    out_dir.mkdir(parents=True, exist_ok=True)
+    # A run owns its output directory. Never mix windows from two runs.
+    try:
+        out_dir.mkdir(parents=True, exist_ok=False)
+    except FileExistsError as exc:
+        raise FileExistsError(f"Choose a new --out directory. Already exists: {out_dir}") from exc
 
     cfg_file = case_dir / config_name
+    if config_name != "config.json" and not cfg_file.is_file():
+        raise FileNotFoundError(cfg_file)
     cfg = read_json(cfg_file) if cfg_file.is_file() else {}
 
+    if cfg.get("fps", 24) != 24 or cfg.get("overlap", 22) != 22:
+        raise ValueError("Only 24 fps and 22-frame overlap are supported")
+    if cfg.get("anchor_mode", "single-photo") not in {"single-photo", "static"}:
+        raise ValueError("Use anchor_mode single-photo or static")
     scene_dir = ensure_scene_proxy(case_dir, out_dir, workers=cpu_workers)
     meta_raw = read_json(scene_dir / "meta.json")
     frames = int(cfg.get("frames", len(meta_raw["c2w"])))
     window = int(cfg.get("window", 90 if frames >= 90 else 56))
+    if window not in (56, 90):
+        raise ValueError("Choose a 56- or 90-frame window")
     if window == 90 and (frames < 90 or (frames - 90) % 68 != 0):
         raise ValueError(f"90-frame sliding-window trajectories require 90 + 68*k frames (e.g. 90, 158, 226, 294); got {frames}")
     if window == 56 and frames != 56:
@@ -188,11 +194,25 @@ def run_case(
     photo_path = resolve_case_path(case_dir, cfg.get("photo", "photo.png"))
     refs_rel = cfg.get("refs_file", "refs.json")
     refs_path = resolve_case_path(case_dir, refs_rel) if refs_rel and (case_dir / refs_rel).is_file() else None
-    if memory_mode == "off" and not cfg.get("keep_external_refs_when_memory_off", True):
+    if cfg.get("refs_file") and not refs_path:
+        raise FileNotFoundError(case_dir / refs_rel)
+    no_external = memory_mode == "off" and not cfg.get("keep_external_refs_when_memory_off", True)
+    if no_external:
         refs_path = None
 
-    meta, owner, _ = validate_inputs(scene_dir, photo_path, frames, window, refs_path)
-    plan = Plan(frames, window)
+    meta, owner, plan = validate_inputs(scene_dir, photo_path, frames, window, refs_path)
+    if not no_external:
+        available = {r["label"] for r in read_json(refs_path)} if refs_path else set()
+        for key in ("reference_allowlist", "explicit_reference_windows"):
+            for index, row in cfg.get(key, {}).items():
+                labels = [int(label) for label in row]
+                if str(index) not in {str(i) for i in range(plan.count)}:
+                    raise ValueError(f"Unknown window {index} in {key}")
+                if set(labels) - available or len(labels) != len(set(labels)):
+                    raise ValueError(f"Unknown or repeated reference IDs in {key} window {index}")
+                for label in labels:
+                    if int(index) < int(cfg.get("external_reference_start_windows", {}).get(str(label), 0)):
+                        raise ValueError(f"Reference {label} is scheduled too early")
 
     global_text = cfg.get("global_prompt", "").strip()
     if not global_text and (case_dir / "global.txt").is_file():
@@ -214,12 +234,6 @@ def run_case(
         raise ValueError(f"d2r_ckpt SHA-256 mismatch: {weight_file}")
     if use_larry is not None and sha256_file(use_larry) != LARRY_LORA_SHA256:
         raise ValueError(f"Larry 8-step LoRA SHA-256 mismatch: {use_larry}")
-
-    if (out_dir / "result.json").is_file() and (out_dir / "video.mp4").is_file():
-        prev = read_json(out_dir / "result.json")
-        if prev.get("video_sha256") == sha256_file(out_dir / "video.mp4") and prev.get("seed") == seed:
-            print(f"[Complete] Existing verified output found at {out_dir / 'video.mp4'}", flush=True)
-            return out_dir / "video.mp4"
 
     dev = torch.device(device_str)
     torch.set_num_threads(4)
@@ -258,6 +272,8 @@ def run_case(
     allow = cfg.get("reference_allowlist")
 
     def choose_refs_for_window(win_i: int) -> list[dict]:
+        if no_external:
+            return []
         start_windows = cfg.get("external_reference_start_windows", {})
         permitted_ext = {lab: r for lab, r in external.items() if win_i >= int(start_windows.get(str(lab), 0))}
         if allow is not None:
@@ -272,7 +288,7 @@ def run_case(
             records = select_default_refs(bank, permitted_ext, plan, win_i) if memory_mode != "off" else [
                 r for lab, r in sorted(permitted_ext.items())
                 if (owner[plan.fresh(win_i)[0] : plan.fresh(win_i)[1]] == lab).any() and (win_i > 0 or not (owner[0] == lab).any())
-            ][:7]
+            ]
 
         recall_windows = cfg.get("generated_recall_labels", {})
         if str(win_i) in recall_windows:
@@ -296,31 +312,20 @@ def run_case(
         seg = out_dir / "segments" / f"{i:03d}"
         seg.mkdir(parents=True, exist_ok=True)
         prev = seg.parent / f"{i - 1:03d}"
-        cp = seg / "conditions.safetensors"
         bp = seg / "bindings.json"
-        lp = seg / "latent.safetensors"
         wp = seg / "window.json"
-        movie = seg / "generated-rgb.mkv"
         anchor = seg / "next-photo.png"
         first_img = (prev / "next-photo.png") if i > 0 else photo_path
 
         locked = history_latents[i]
         prefix = stitched[:, :, plan.zstart(i) :].contiguous() if i > 0 else None
         if i == 0 and locked == 7:
-            static_file = out_dir / "static-start.safetensors"
-            if static_file.is_file():
-                prefix = load_file(str(static_file))["z"]
-            else:
-                rt.model.to("cpu")
-                comp.video_vae.to(dev)
-                prefix = encode_start(comp.video_vae, photo_path, owner, meta, dev)
-                comp.video_vae.to("cpu")
-                gc.collect()
-                torch.cuda.empty_cache()
-                save_file({"z": prefix}, str(static_file))
-
-        if i > 0 and memory_mode != "off":
-            bank.observe_video(plan.start(i - 1), prev / "generated-rgb.mkv", plan.fresh(i - 1)[0] - plan.start(i - 1))
+            rt.model.to("cpu")
+            comp.video_vae.to(dev)
+            prefix = encode_start(comp.video_vae, photo_path, owner, meta, dev)
+            comp.video_vae.to("cpu")
+            gc.collect()
+            torch.cuda.empty_cache()
 
         win_seed = new_noise.get(i, seed + 1009 * i)
         stream = total_noise[:, :, plan.zstart(i) : plan.zstart(i) + plan.z].contiguous()
@@ -338,119 +343,108 @@ def run_case(
             wall_ref = dict(arch["reference"])
             wall_ref["prepared_image"] = str(resolve_case_path(case_dir, wall_ref["prepared_image"]))
             wall_ref["prepared_mask"] = str(resolve_case_path(case_dir, wall_ref["prepared_mask"]))
-            if "rgb_sha256" in arch:
-                assert sha256_file(Path(wall_ref["prepared_image"])) == arch["rgb_sha256"]
-            if "mask_sha256" in arch:
-                assert sha256_file(Path(wall_ref["prepared_mask"])) == arch["mask_sha256"]
+            if "rgb_sha256" in arch and sha256_file(Path(wall_ref["prepared_image"])) != arch["rgb_sha256"]:
+                raise ValueError("Architectural reference image checksum mismatch")
+            if "mask_sha256" in arch and sha256_file(Path(wall_ref["prepared_mask"])) != arch["mask_sha256"]:
+                raise ValueError("Architectural mask checksum mismatch")
             records = sorted([*records, wall_ref], key=lambda r: r["label"])
 
         ids = [int(r["label"]) for r in records]
 
-        if wp.is_file() and lp.is_file() and movie.is_file():
-            z = load_file(str(lp))["z"]
-            print(f"[Window {i + 1}/{plan.count}] Resumed cached window ({lp.name})", flush=True)
-        else:
-            print(f"[Window {i + 1}/{plan.count}] Encoding conditions (frames {start}..{start + plan.real - 1}, refs={ids})...", flush=True)
-            rt.model.to("cpu")
-            gc.collect()
-            torch.cuda.empty_cache()
+        if len(ids) > 7 or len(set(ids)) != len(ids):
+            raise ValueError(f"Window {i} needs at most seven distinct references including architecture")
+        print(f"[Window {i + 1}/{plan.count}] Encoding conditions (frames {start}..{start + plan.real - 1}, refs={ids})...", flush=True)
+        rt.model.to("cpu")
+        gc.collect()
+        torch.cuda.empty_cache()
+        comp.video_vae.to(dev)
+        comp.text_encoder.to(dev)
+
+        inds = plan.frame_indices(i)
+        maps = owner[inds]
+        segment_meta = dict(meta, c2w=[meta["c2w"][f] for f in inds], K_target=[meta["K_target"][f] for f in inds])
+
+        shell_text = cfg.get("shell_prompt_windows", {}).get(str(i), global_text)
+        if use_arch:
+            arch_tmpl = cfg.get("architecture_prompts", {}).get(
+                str(i),
+                cfg.get("architecture_prompt", "<Picture {}> anchors the measured wall surfaces."),
+            )
+            shell_text += " " + arch_tmpl.format(ids.index(int(wall_ref["label"])) + 2)
+
+        local_overrides = cfg.get("local_prompt_windows", {}).get(str(i), {})
+        if local_overrides:
+            segment_meta["objects"] = [
+                dict(obj, caption=local_overrides.get(str(obj["label"]), obj["caption"]))
+                for obj in meta["objects"]
+            ]
+
+        proxy = np.stack([np.asarray(Image.open(scene_dir / "duvf" / f"{f:04d}.png").convert("RGB")) for f in inds])
+        extra_masks = {}
+        if use_arch and wall_ref is not None:
+            extra_masks[int(wall_ref["label"])] = np.isin(maps, arch["owner_labels"])
+            if "first_readable_target_frame" in arch:
+                eligible = np.asarray(inds) >= int(arch["first_readable_target_frame"])
+                extra_masks[int(wall_ref["label"])] &= eligible[:, None, None]
+
+        val, info = encode_window_conditions(
+            comp, segment_meta, maps, proxy, first_img, records, history=locked, extra_masks=extra_masks,
+            prompt=shell_text + directions,
+        )
+        write_json(bp, info)
+        del proxy, maps
+
+        comp.text_encoder.to("cpu")
+        comp.video_vae.to("cpu")
+        comp.text_encoder.model.rope_deltas = None
+        gc.collect()
+        torch.cuda.empty_cache()
+
+        rt.model.to(dev)
+        cond = load_conditions(val, device=dev, rollout_history=locked)
+        del val
+        noise = random_tensor(cond.shape, win_seed, 1)
+        count = min(plan.z, plan.total - plan.zstart(i))
+        noise[:, :, :count] = stream[:, :, :count]
+
+        z = sample_window(
+            rt.model,
+            cond,
+            silence,
+            seed=win_seed,
+            history=prefix,
+            nfe=nfe,
+            device=dev,
+            target_noise=noise,
+            opening=(i == 0),
+            callback=lambda step: print(f"  [Window {i + 1}/{plan.count}] step {step}/{nfe}", flush=True),
+        )
+        del cond
+        gc.collect()
+        torch.cuda.empty_cache()
+
+        if prefix is not None and not torch.equal(z[:, :, :locked], prefix):
+            raise RuntimeError("A locked history latent was modified during sampling")
+        if i + 1 < plan.count:
             comp.video_vae.to(dev)
-            comp.text_encoder.to(dev)
-
-            inds = plan.frame_indices(i)
-            maps = owner[inds]
-            segment_meta = dict(meta, c2w=[meta["c2w"][f] for f in inds], K_target=[meta["K_target"][f] for f in inds])
-
-            shell_text = cfg.get("shell_prompt_windows", {}).get(str(i), global_text)
-            if use_arch:
-                arch_tmpl = cfg.get("architecture_prompts", {}).get(
-                    str(i),
-                    cfg.get("architecture_prompt", "<Picture {}> anchors the measured wall surfaces."),
-                )
-                shell_text += " " + arch_tmpl.format(len(records) + 1)
-            ca1m_encode.DUVF_PROMPT = shell_text + directions
-
-            local_overrides = cfg.get("local_prompt_windows", {}).get(str(i), {})
-            if local_overrides:
-                segment_meta["objects"] = [
-                    dict(obj, caption=local_overrides.get(str(obj["label"]), obj["caption"]))
-                    for obj in meta["objects"]
-                ]
-
-            proxy = np.stack([np.asarray(Image.open(scene_dir / "duvf" / f"{f:04d}.png").convert("RGB")) for f in inds])
-            extra_masks = {}
-            if use_arch and wall_ref is not None:
-                extra_masks[int(wall_ref["label"])] = np.isin(maps, arch["owner_labels"])
-                if "first_readable_target_frame" in arch:
-                    eligible = np.asarray(inds) >= int(arch["first_readable_target_frame"])
-                    extra_masks[int(wall_ref["label"])] &= eligible[:, None, None]
-
-            val, info = encode_window_conditions(
-                comp, segment_meta, maps, proxy, first_img, records, history=locked, extra_masks=extra_masks
-            )
-            save_file({k: v.contiguous() for k, v in val.items()}, str(cp))
-            write_json(bp, info)
-            del val, proxy, maps
-
-            comp.text_encoder.to("cpu")
-            comp.video_vae.to("cpu")
-            comp.text_encoder.model.rope_deltas = None
-            gc.collect()
-            torch.cuda.empty_cache()
-
-            rt.model.to(dev)
-            cond = load_conditions(cp, device=dev, rollout_history=locked)
-            noise = random_tensor(cond.shape, win_seed, 1)
-            count = min(plan.z, plan.total - plan.zstart(i))
-            noise[:, :, :count] = stream[:, :, :count]
-
-            z = sample_window(
-                rt.model,
-                cond,
-                silence,
-                seed=win_seed,
-                history=prefix,
-                nfe=nfe,
-                device=dev,
-                target_noise=noise,
-                opening=(i == 0),
-                callback=lambda step: print(f"  [Window {i + 1}/{plan.count}] step {step}/{nfe}", flush=True),
-            )
-            del cond
-            gc.collect()
-            torch.cuda.empty_cache()
-
-            comp.video_vae.to(dev)
-            write_window_rgb(
-                comp.video_vae,
-                z,
-                movie,
-                anchor,
-                anchor_frame=plan.advance(i),
-                expected_frames=plan.real,
-                save_frames=plan.real,
-            )
+            bank.observe_window(i, window_rgb(comp.video_vae, z), anchor, remember=memory_mode == "auto")
             comp.video_vae.to("cpu")
 
-            if prefix is not None:
-                assert torch.equal(z[:, :, :locked], prefix)
-            save_file({"z": z.contiguous()}, str(lp))
-            write_json(
-                wp,
-                {
-                    "index": i,
-                    "start": start,
-                    "fresh": list(plan.fresh(i)),
-                    "locked": locked,
-                    "seed": win_seed,
-                    "reference_labels": ids,
-                    "latent_sha256": sha256_file(lp),
-                    "seconds": round(time.monotonic() - t0, 2),
-                },
-            )
-            # Remove bulky intermediate per-window Qwen condition tensor once latent is committed
-            if not cfg.get("keep_conditions", False) and cp.is_file():
-                cp.unlink()
+        write_json(
+            wp,
+            {
+                "index": i,
+                "generated_references": {str(r["label"]): r["source_frame"] for r in records
+                                         if r.get("source_frame") is not None},
+                "start": start,
+                "fresh": list(plan.fresh(i)),
+                "locked": locked,
+                "seed": win_seed,
+                "reference_labels": ids,
+                "latent_tensor_sha256": tensor_digest(z),
+                "seconds": round(time.monotonic() - t0, 2),
+            },
+        )
 
         kept = z[:, :, : plan.retained(i)]
         stitched = kept.contiguous() if i == 0 else torch.cat((stitched, kept[:, :, locked:]), dim=2)
@@ -481,6 +475,7 @@ def run_case(
         out_dir / "result.json",
         {
             "case": case_dir.name,
+            "storyboard_sha256": sha256_file(out_dir / "video.storyboard.jpg"),
             "config": config_name,
             "frames": frames,
             "fps": 24,

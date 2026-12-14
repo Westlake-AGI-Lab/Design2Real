@@ -5,7 +5,7 @@ from .presentation import extract_presentation
 from .joint_contract import ROW_CAP, ROUTING_SCHEMA, temporal_layout, validate_joint_presentation
 
 
-def encode(comp, meta, maps, proxy, photo_path, records, *, history=1, instructions="", extra_masks=None, descriptions=None):
+def encode(comp, meta, maps, proxy, photo_path, records, *, history=1, instructions="", extra_masks=None, descriptions=None, prompt=None):
     import numpy as np
     import torch
     from PIL import Image
@@ -38,7 +38,7 @@ def encode(comp, meta, maps, proxy, photo_path, records, *, history=1, instructi
             phrases.append((label,row['caption']))
             extra_anchors[label] = proxy_anchor(mask,1)
     labels = [int(label) for label,_ in phrases]
-    base_prompt=DUVF_PROMPT.replace('no text.', 'no overlaid captions.')
+    base_prompt=(DUVF_PROMPT if prompt is None else prompt).replace('no text.', 'no overlaid captions.')
     if instructions:
         base_prompt = base_prompt.replace('Objects:\n',instructions+' Objects:\n')
     prompt, assignment = build_native_prompt(base_prompt,phrases,records,maps,binding='explicit',

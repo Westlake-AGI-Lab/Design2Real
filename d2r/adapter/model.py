@@ -34,14 +34,21 @@ def _sha(path: Path) -> str:
 
 def verify_base_family(base_path: Path) -> dict:
     base_path = Path(base_path)
+    if (base_path / "transformer_ref").exists():
+        raise ValueError("Raw MiniMax-H3 folder. Select Ref2VA with tools/prepare_base.py first.")
+    index = base_path / "transformer/diffusion_pytorch_model.safetensors.index.json"
+    if _sha(index) != "ac30a3b58963f2e735d493475fbb81853a5735ec947619648b3e045acda6783e":
+        raise ValueError("Expected the pinned Ref2VA transformer shard index")
+    # FL2VA has the same index and config. Check actual weights for manual --base paths.
+    shard = base_path / "transformer/diffusion_pytorch_model-00014-of-00014.safetensors"
+    if _sha(shard) != "b340f44b5690cc745d48ae399381ec15b26a4fe25d483f677ccb4960dadb50d4":
+        raise ValueError("Wrong MiniMax-H3 branch or damaged shard. Prepare the pinned Ref2VA base.")
     receipt = base_path / "local-conversion.json"
     if receipt.exists():
         variant = json.loads(receipt.read_text()).get("transformer_variant")
         if variant != "Ref2VA":
             raise ValueError("Design2Real requires the Ref2VA branch of MiniMax-H3, not FL2VA")
         return {"verified": True, "variant": variant}
-    if (base_path / "transformer_ref").exists() and not (base_path / "transformer").exists():
-        raise ValueError("Raw MiniMax-H3 folder detected; run `python tools/prepare_base.py` first")
     return {"verified": False, "variant": "Ref2VA"}
 
 

@@ -1,4 +1,4 @@
-"""Render the same full-resolution, z-buffered DUVF and quarter-sized label/depth pass used for the tours."""
+"""Render the same 1024×768 DUVF and 384×288 label/depth pass used for the tours."""
 from concurrent.futures import ProcessPoolExecutor
 import ctypes
 import json
@@ -44,11 +44,41 @@ def render_frame(index):
     return index
 
 
+def validate_geometry(meta):
+    """Check the native raycaster's fixed-width rows before passing raw pointers."""
+    def check(value, shape, name):
+        a = np.asarray(value, dtype=np.float64)
+        if a.shape != shape or not np.isfinite(a).all():
+            raise ValueError(f"{name} must be finite with shape {shape}")
+        return a
+
+    count = len(meta["c2w"])
+    check(meta["c2w"], (count, 4, 4), "c2w")
+    k = check(meta["K_target"], (count, 3, 3), "K_target")
+    if (k[:, (0, 1), (0, 1)] <= 0).any():
+        raise ValueError("Focal lengths must be positive")
+    labels = set()
+    for obj in meta["objects"]:
+        if obj.get("deleted"):
+            continue
+        label = obj["label"]
+        if type(label) is not int or not 0 < label < 65536 or label in labels:
+            raise ValueError("Use unique nonzero uint16 labels")
+        labels.add(label)
+        check(obj["center"], (3,), "center")
+        check(obj["R"], (3, 3), "R")
+        if (check(obj["size"], (3,), "size") <= 0).any():
+            raise ValueError("Box sizes must be positive")
+    if not labels:
+        raise ValueError("At least one active object is required")
+
+
 def render(source, destination, frames, workers):
     meta = json.loads(source.read_text())
     if frames < 56 or frames > len(meta['c2w']) or len(meta['K_target']) != len(meta['c2w']):
         raise ValueError('Supply 56 or more complete camera positions and matching intrinsics')
-    if destination.exists():
+    validate_geometry(meta)
+    if os.path.lexists(destination):
         raise FileExistsError(f'Use a fresh scene directory: {destination}')
     if meta.get('target_wh',[1024,768]) != [1024,768] or meta.get('fps_source',24) != 24:
         raise ValueError('Camera intrinsics must describe 1024x768 at 24 fps')
@@ -61,6 +91,8 @@ def render(source, destination, frames, workers):
         lib = work/'cast.so'
         subprocess.run(['c++','-O3','-std=c++17','-shared','-fPIC',str(Path(__file__).with_name('scene_ray.cpp')),'-o',str(lib)],check=True)
         meta.update(c2w=meta['c2w'][:frames],K_target=meta['K_target'][:frames],frames=frames)
+        if "timestamps_ns" in meta:
+            meta["timestamps_ns"] = meta["timestamps_ns"][:frames]
         with ProcessPoolExecutor(workers,initializer=init_worker,initargs=(lib,meta,out)) as pool:
             for _ in pool.map(render_frame,range(frames),chunksize=2): pass
         labels=np.stack([np.asarray(Image.open(out/'owner'/f'{i:04d}.png')).astype(np.uint16) for i in range(frames)])

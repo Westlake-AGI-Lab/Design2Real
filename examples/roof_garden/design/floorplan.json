@@ -238,5 +238,283 @@
     "Continuous camera clearance",
     "Architectural scale",
     "Visibility at physical room openings"
-  ]
+  ],
+  "open_sky": true,
+  "background_boxes": [
+    {
+      "object_id": "building0",
+      "label": 11,
+      "category": "rooftop facade",
+      "center": [
+        -8,
+        22,
+        -1.4
+      ],
+      "size": [
+        9,
+        6.0,
+        13.2
+      ],
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structural": false,
+      "caption": "rooftop facade: a distant urban brick loft facade with a regular grid of dark sash windows and flat cornice, in atmospheric haze"
+    },
+    {
+      "object_id": "building1",
+      "label": 12,
+      "category": "rooftop facade",
+      "center": [
+        0,
+        26,
+        -0.9500000000000002
+      ],
+      "size": [
+        8,
+        6.0,
+        14.1
+      ],
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structural": false,
+      "caption": "rooftop facade: a distant urban brick loft facade with a regular grid of dark sash windows and flat cornice, in atmospheric haze"
+    },
+    {
+      "object_id": "building2",
+      "label": 13,
+      "category": "rooftop facade",
+      "center": [
+        7.0,
+        29,
+        -1.2999999999999998
+      ],
+      "size": [
+        7.5,
+        6.0,
+        13.4
+      ],
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structural": false,
+      "caption": "rooftop facade: a distant urban brick loft facade with a regular grid of dark sash windows and flat cornice, in atmospheric haze"
+    },
+    {
+      "object_id": "building3",
+      "label": 14,
+      "category": "rooftop facade",
+      "center": [
+        15,
+        29,
+        -0.3999999999999999
+      ],
+      "size": [
+        8,
+        6.0,
+        15.2
+      ],
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structural": false,
+      "caption": "rooftop facade: a distant urban brick loft facade with a regular grid of dark sash windows and flat cornice, in atmospheric haze"
+    },
+    {
+      "object_id": "building4",
+      "label": 15,
+      "category": "rooftop facade",
+      "center": [
+        25,
+        26,
+        -1.1
+      ],
+      "size": [
+        9,
+        6.0,
+        13.8
+      ],
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structural": false,
+      "caption": "rooftop facade: a distant urban brick loft facade with a regular grid of dark sash windows and flat cornice, in atmospheric haze"
+    },
+    {
+      "object_id": "building5",
+      "label": 16,
+      "category": "rooftop facade",
+      "center": [
+        34,
+        22,
+        -0.6499999999999999
+      ],
+      "size": [
+        8,
+        6.0,
+        14.7
+      ],
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structural": false,
+      "caption": "rooftop facade: a distant urban brick loft facade with a regular grid of dark sash windows and flat cornice, in atmospheric haze"
+    },
+    {
+      "object_id": "building6",
+      "label": 17,
+      "category": "rooftop facade",
+      "center": [
+        34,
+        11,
+        -1.5
+      ],
+      "size": [
+        7,
+        6.0,
+        13.0
+      ],
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structural": false,
+      "caption": "rooftop facade: a distant urban brick loft facade with a regular grid of dark sash windows and flat cornice, in atmospheric haze"
+    },
+    {
+      "object_id": "tank",
+      "label": 18,
+      "category": "water tank",
+      "center": [
+        8.4,
+        27,
+        7.2
+      ],
+      "size": [
+        2.75,
+        2.75,
+        4.0
+      ],
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "structural": false,
+      "caption": "water tank: a distant cylindrical cedar rooftop water tower elevated on four dark steel legs, thin horizontal metal hoops and a shallow conical cap"
+    }
+  ],
+  "surface_captions": {
+    "floor": "floor: pale grey-buff limestone paving in a continuous rectangular grid, sun and long thin leaf shadows."
+  }
 }

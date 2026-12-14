@@ -1857,5 +1857,11 @@
     "Continuous camera clearance",
     "Architectural scale",
     "Visibility at physical room openings"
-  ]
+  ],
+  "surface_captions": {
+    "floor": "floor: large honed warm-cream limestone square floor tiles",
+    "ceiling": "ceiling: continuous solid ceiling of the interior",
+    "wall": "wall: opaque soft sage-chalk mineral plaster with pale stone skirting; continuous opaque solid masonry to the ceiling; the wall surface is closed except where the measured door or window opens",
+    "window": "window: natural oak casement window looking onto sunny courtyard greenery"
+  }
 }

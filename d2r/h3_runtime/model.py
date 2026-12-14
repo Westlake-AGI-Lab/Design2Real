@@ -1,3 +1,5 @@
+# Modified by the Design2Real authors from SolarWM (minimax_h3/model.py).
+# Copyright 2026 SolarWM Contributors. Apache-2.0. See NOTICE.
 """Diffusers MiniMax-H3 adapter with W6 masks and token-selective fused PRoPE.
 
 The default FM adapter preserves upstream checkpoint/state-dict names. AnyFlow

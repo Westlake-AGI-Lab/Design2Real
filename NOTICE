@@ -1,0 +1,37 @@
+Design2Real
+
+Parts of d2r/h3_runtime are adapted from the following work.
+
+SolarWM
+Copyright 2026 SolarWM Contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Source: https://github.com/Junchao-cs/SolarWM/tree/2fe1ea9aca072f787bbba07ee9380b0e1ea7563b/src/solarwm/backends/minimax_h3
+
+SolarWM credits PRoPE: Projective Positional Encoding for Multiview
+Transformers, MIT. Copyright (c) the PRoPE authors.
+Its notice for this component is reproduced below.
+
+MIT License
+
+Copyright (c) Authors of
+"PRoPE: Projective Positional Encoding for Multiview Transformers"
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

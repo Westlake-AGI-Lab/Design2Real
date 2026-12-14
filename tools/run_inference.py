@@ -39,11 +39,13 @@ def main():
         raise FileNotFoundError(f"Case directory not found: {case_dir}")
 
     if args.variant is not None:
+        if args.config != "config.json" or not (case_dir / "config_mint.json").is_file():
+            parser.error("--variant requires both appearance configs and cannot override --config")
         variants = ["graphite", "mint"] if args.variant == "both" else [args.variant]
         base_out = args.out.resolve() if args.out else (ROOT / "outputs" / case_dir.name)
         for v in variants:
             cfg_name = "config.json" if v == "graphite" else f"config_{v}.json"
-            sub_out = (base_out / v) if args.variant == "both" else base_out
+            sub_out = base_out / v
             run_case(
                 case_dir=case_dir,
                 out_dir=sub_out,

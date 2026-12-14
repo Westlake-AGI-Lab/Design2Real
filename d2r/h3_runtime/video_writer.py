@@ -1,3 +1,5 @@
+# Modified by the Design2Real authors from SolarWM (minimax_h3/full_inference.py).
+# Copyright 2026 SolarWM Contributors. Apache-2.0. See NOTICE.
 """Streaming temporal VAE decode and H.264 MP4 writer."""
 from __future__ import annotations
 

@@ -1,3 +1,5 @@
+# Modified by the Design2Real authors from SolarWM (minimax_h3/diffusers_compat.py).
+# Copyright 2026 SolarWM Contributors. Apache-2.0. See NOTICE.
 """Narrow compatibility patch for the H3 Diffusers build."""
 
 from __future__ import annotations

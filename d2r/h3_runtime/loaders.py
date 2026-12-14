@@ -1,3 +1,5 @@
+# Modified by the Design2Real authors from SolarWM (minimax_h3/optional.py).
+# Copyright 2026 SolarWM Contributors. Apache-2.0. See NOTICE.
 """Lazy loaders for the MiniMax-H3 optional runtime."""
 
 from __future__ import annotations

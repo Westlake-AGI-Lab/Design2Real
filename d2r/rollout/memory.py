@@ -1,9 +1,7 @@
 """Capture RGB crops from committed frames and retrieve them by stable object label."""
 import json
 import math
-from pathlib import Path
 
-import av
 import numpy as np
 from PIL import Image
 
@@ -35,13 +33,13 @@ class AppearanceMemory:
         self.objects = {int(o['label']):o for o in meta['objects'] if not o.get('deleted')}
         self.records = {}
 
-    def observe_video(self,start,path,offset):
-        i=self.plan.index_of(start)
-        left,end=self.plan.fresh(i)
-        if start+offset!=left or path.resolve()!=(self.out/'segments'/f'{i:03d}'/'generated-rgb.mkv').resolve():
-            raise ValueError('Memory must come from this rollout’s committed frames')
-        by_frame={}
-        for label,obj in self.objects.items():
+    def observe_window(self, i, frames, anchor, *, remember):
+        """Extract selected crops and save the overlap anchor in a single pass."""
+        start = self.plan.start(i)
+        left, end = self.plan.fresh(i)
+        by_frame = {}
+        candidates = self.objects.items() if remember else ()
+        for label, obj in candidates:
             if obj['structural'] or label in self.records:continue
             best=None
             for f in range(max(1,left),end):
@@ -53,25 +51,25 @@ class AppearanceMemory:
                 if best is None or score>best[0]:best=(score,f)
             if best:
                 by_frame.setdefault(best[1]-start,[]).append((label,obj))
-        if not by_frame:return
-        with av.open(str(path)) as stream:
-            for local,frame in enumerate(stream.decode(video=0)):
-                entries=by_frame.pop(local,[])
-                if not entries:continue
-                im=frame.to_image().convert('RGB')
-                for label,obj in entries:
-                    support=Image.fromarray((self.owner[start+local]==label).astype('uint8')*255).resize(im.size,Image.Resampling.NEAREST)
-                    a,b,c,d=support.getbbox()
-                    pad=max(5,round(.08*max(c-a,d-b)))
-                    px,py=max(pad,math.ceil((70-c+a)/2)),max(pad,math.ceil((70-d+b)/2))
-                    box=(max(0,a-px),max(0,b-py),min(im.width,c+px),min(im.height,d+py))
-                    crop=im.crop(box)
-                    folder=self.out/'memory'/f'object-{label}-f{start+local}'
-                    rec=dict(label=label,object_id=obj['object_id'],category=obj['category'],source_frame=start+local,
-                             source_segment=i,crop_xyxy=box,**prepare_crop(crop,Image.new('L',crop.size,255),folder))
-                    (folder/'observation.json').write_text(json.dumps(rec,indent=2)+'\n')
-                    self.records[label]=rec
-        if by_frame:raise ValueError('Generated segment is shorter than the expected observation interval')
+        count = 0
+        for local, im in enumerate(frames):
+            count += 1
+            if local == self.plan.advance(i):
+                im.save(anchor)
+            for label, obj in by_frame.get(local, ()):
+                support=Image.fromarray((self.owner[start+local]==label).astype('uint8')*255).resize(im.size,Image.Resampling.NEAREST)
+                a,b,c,d=support.getbbox()
+                pad=max(5,round(.08*max(c-a,d-b)))
+                px,py=max(pad,math.ceil((70-c+a)/2)),max(pad,math.ceil((70-d+b)/2))
+                box=(max(0,a-px),max(0,b-py),min(im.width,c+px),min(im.height,d+py))
+                crop=im.crop(box)
+                folder=self.out/'memory'/f'object-{label}-f{start+local}'
+                rec=dict(label=label,object_id=obj['object_id'],category=obj['category'],source_frame=start+local,
+                         source_segment=i,crop_xyxy=box,**prepare_crop(crop,Image.new('L',crop.size,255),folder))
+                (folder/'observation.json').write_text(json.dumps(rec,indent=2)+'\n')
+                self.records[label]=rec
+        if count != self.plan.real:
+            raise RuntimeError(f"Expected {self.plan.real} frames in window {i}, got {count}")
 
     def select(self,start,stop):
         i=self.plan.index_of(start)

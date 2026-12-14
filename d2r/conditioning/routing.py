@@ -2,19 +2,10 @@
 
 All offsets are absolute *packed sequence rows*, not offsets into video_indices.
 Object ``i`` is the ``i``-th text span and the ``i``-th bit in coverage masks.
-Images are private reference slots: target/proxy rows covered by object ``i``
-can read its foreground; image queries can only read their own foreground or
-themselves. They cannot read the target, prompt, or another image slot.
-Independent Qwen presentations may join that same private slot. Every semantic
-row (including instructions and vision tags) is private and inherits its image
-slot's object binding and enable flag. The two representations can read each
-other; neither can acquire scene/GT context through this attention mask.
-
-The v3 native-joint route uses ORIGINAL jointly encoded Qwen image blocks in
-the semantic slots, with no independent Qwen encode/concat. The joint refiner
-has already mixed reference information into context; this mask restricts
-direct reads and does not claim to undo that mixing. Full target self-attention
-can also propagate appearance between regions/times at later layers.
+For Design2Real, each extra image's VAE rows and full joint-Qwen vision
+block use the same object ID as its text. Direct reads between that group
+and the target/DUVF require >2% coverage. The opening view is shared.
+The joint encoder and refiner can still mix information before this mask.
 
 No GPU is initialized here. Block metadata is constructed on CPU in O(tiles^2),
 without materializing a sequence-length-squared token mask. Captured lookup

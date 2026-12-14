@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,9 +7,10 @@ name = "design2real"
 version = "0.1.0"
 description = "Design2Real: Controllable walkthrough video generation from floor plans and 3D proxies."
 readme = "README.md"
+dynamic = ["dependencies"]
 requires-python = ">=3.10"
 license = "Apache-2.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
 authors = [
   {name = "Chenxi Song"},
   {name = "Yujie Yan"},
@@ -19,8 +20,12 @@ authors = [
   {name = "Chi Zhang"},
 ]
 
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
 [tool.setuptools.packages.find]
 include = ["d2r*"]
 
 [tool.setuptools.package-data]
+"d2r" = ["assets/*.safetensors"]
 "d2r.proxy" = ["*.cpp"]

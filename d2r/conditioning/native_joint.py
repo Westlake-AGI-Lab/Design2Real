@@ -1,4 +1,4 @@
-"""Native joint-Qwen conditioning, without private refiner or spatial attention gates.
+"""Pack the joint-Qwen input before spatial routing in joint_spatial.py.
 
 A joint embedding is inseparable from the exact reference set encoded with it.
 Removing VAE slots cannot turn it into a reference-free input: appearance also

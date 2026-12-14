@@ -3459,5 +3459,11 @@
     "Continuous camera clearance",
     "Architectural scale",
     "Visibility at physical room openings"
-  ]
+  ],
+  "surface_captions": {
+    "floor": "floor: natural honey-oak wide-plank hardwood flooring",
+    "ceiling": "ceiling: continuous solid ceiling of the interior",
+    "wall": "wall: matte warm-white architectural plaster with shadow-gap skirting; continuous opaque solid masonry to the ceiling; the wall surface is closed except where the measured door or window opens",
+    "window": "window: floor-to-ceiling black aluminum-framed garden glazing overlooking green lawn and birch trees in warm daylight"
+  }
 }

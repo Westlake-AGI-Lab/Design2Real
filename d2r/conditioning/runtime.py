@@ -5,18 +5,12 @@ arbitrary product photos have no calibrated camera in the scene coordinate syste
 """
 from __future__ import annotations
 
-import sys
 from contextlib import nullcontext
 from dataclasses import dataclass
-from pathlib import Path
 from types import SimpleNamespace
 
 import torch
 from safetensors.torch import load_file
-
-ROOT = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(ROOT / 'local/experiments/ref2va_proxy_memory'), str(ROOT / 'src')]
-
 
 @dataclass
 class Conditions:

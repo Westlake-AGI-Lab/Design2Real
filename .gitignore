@@ -6,3 +6,7 @@ weights/
 outputs/
 examples/*/scene/
 .d2r-render-*/
+*.egg-info/
+workspace/
+build/
+dist/
