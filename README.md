@@ -1,16 +1,29 @@
-# Design2Real
+<h1 align="center"><img src="assets/mark.svg" width="40" align="absmiddle" alt=""> Design2Real</h1>
 
-**Programmable Indoor Walkthrough Video Generation from Floor Plans**
+<p align="center">
+  <strong>Programmable Indoor Walkthrough Video Generation from Floor Plans</strong>
+</p>
 
-[Project page](https://chenxi-song.github.io/design2real/) · [Model weights](https://huggingface.co/Chenxis27/Design2Real)
+<p align="center">
+  Chenxi&nbsp;Song<sup>1</sup> &ensp; Yujie&nbsp;Yan<sup>2</sup> &ensp; Jiuyun&nbsp;Zhang<sup>2</sup> &ensp;
+  Zirui&nbsp;Li<sup>2</sup> &ensp; Minghui&nbsp;Hu<sup>3</sup> &ensp; Chi&nbsp;Zhang<sup>1</sup><br>
+  <sub><sup>1</sup>&nbsp;AGI&nbsp;Lab,&nbsp;Westlake&nbsp;University &ensp; <sup>2</sup>&nbsp;Nanyang&nbsp;Technological&nbsp;University &ensp; <sup>3</sup>&nbsp;Spellbrush</sub>
+</p>
 
-Design2Real generates a walkthrough along a camera path through a furnished space. A metric plan defines the walls, openings and furniture. Each object has its own position, dimensions, orientation and description. An opening image sets the appearance of the scene, and optional reference images guide individual objects.
+<p align="center">
+  <a href="https://chenxi-song.github.io/design2real/"><img src="assets/project-page.svg" alt="Project Page" height="34"></a>
+  <a href="https://huggingface.co/Chenxis27/Design2Real"><img src="assets/model-weights.svg" alt="Model Weights on Hugging Face" height="34"></a>
+</p>
 
-[![AI-generated walkthroughs with layout overlays](assets/teaser.webp)](https://chenxi-song.github.io/design2real/)
+<p align="center">
+  <a href="https://chenxi-song.github.io/design2real/"><img src="assets/teaser.webp" width="96%" alt="AI-generated walkthroughs with matching 3D object box overlays"></a>
+</p>
 
-The four examples include a camera path and an aligned opening image. For a new walkthrough, start with a [structured floor plan](examples/custom_room_template/floorplan.json) or a prepared 3D scene and supply an image matching the first camera pose. The CPU renderer builds the geometry video that guides generation.
+**Design2Real** turns a [structured floor plan](examples/custom_room_template/floorplan.json) and a matching opening image into a video along your camera path. You control the position, size and orientation of each piece of furniture. Reference images guide its appearance, and object memory helps preserve it when the camera returns.
 
-## Installation
+## Quick start
+
+### Installation
 
 Use Bash on Linux x86-64 with Python 3.10, a CUDA 12.4-compatible NVIDIA driver and a C++17 compiler available as `c++`.
 
@@ -31,15 +44,20 @@ python -m pip install --no-deps -e .
 python -m pip check
 ```
 
-## Model weights
+### Model weights
 
-See the [MiniMax H3 terms](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/LICENSE) and [third-party notices](THIRD_PARTY.md) for usage and display restrictions.
+The examples pair the [Design2Real adapter](https://huggingface.co/Chenxis27/Design2Real) with the Larry H3 Turbo LoRA for faster inference.
 
 ```bash
 python tools/download_weights.py
 ```
 
-The downloader checks the model files against pinned SHA-256 digests. To use another storage location, export `D2R_WEIGHTS_DIR` before downloading and keep it set for inference.
+To store the weights elsewhere, export `D2R_WEIGHTS_DIR` before downloading and keep it set for inference.
+
+<details>
+<summary>Model files and local paths</summary>
+
+The downloader checks the model files against pinned SHA-256 digests.
 
 | Component | Path under `weights/` |
 | --- | --- |
@@ -49,36 +67,66 @@ The downloader checks the model files against pinned SHA-256 digests. To use ano
 
 Keep the linked base files in place. If you already have these components, use `--base`, `--ckpt` and `--larry` to point inference at the prepared Ref2VA directory, adapter directory and accelerator file.
 
-## Generate a walkthrough
+See the [MiniMax H3 terms](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/LICENSE) and [third-party notices](THIRD_PARTY.md) for usage and display restrictions.
 
-Start with the two-window Roof Garden example. Run from the repository root and choose a new output directory for each run.
+</details>
+
+## Walkthrough examples
+
+<p align="center">
+  <a href="examples/roof_garden"><img src="examples/roof_garden/photo.png" width="23%" alt="Roof Garden"></a>
+  <a href="examples/modern_family_home"><img src="examples/modern_family_home/photo.png" width="23%" alt="Modern Family Home"></a>
+  <a href="examples/glass_studio"><img src="examples/glass_studio/photo.png" width="23%" alt="Glass Studio"></a>
+  <a href="examples/specify_object_appearance"><img src="examples/specify_object_appearance/photo.png" width="23%" alt="Appliance references"></a>
+</p>
+
+Each example includes the scene layout, camera path and opening image. Click an image to explore its files.
+
+### Roof Garden
+
+Run this two-window walkthrough from the repository root. Choose a new output directory for each run.
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py --case examples/roof_garden --out outputs/roof_garden
+CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
+  --case examples/roof_garden --out outputs/roof_garden
 ```
 
 Open `outputs/roof_garden/video.mp4` to see the 158-frame walkthrough. Each run also writes a storyboard, a `result.json` summary and per-window object bindings in `segments/`. Videos are silent, 1024 × 768 at 24 fps.
 
-The examples use the Design2Real adapter together with the Larry H3 Turbo LoRA for faster inference.
+### Object memory
+
+**Modern Family Home** automatically saves and reuses object crops from generated frames. **Glass Studio** uses supplied references from the opening view when the camera returns. Both walkthroughs run for 294 frames.
 
 ```bash
-# Automatic reuse of generated object crops, 294 frames
-CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py --case examples/modern_family_home --out outputs/modern_family_home
+CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
+  --case examples/modern_family_home --out outputs/modern_family_home
 
-# Reuse of supplied opening-view references on return, 294 frames
-CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py --case examples/glass_studio --out outputs/glass_studio
-
-# Two appliance designs, 158 frames each
-CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py --case examples/specify_object_appearance --variant both --out outputs/specify_object_appearance
+CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
+  --case examples/glass_studio --out outputs/glass_studio
 ```
 
-The last command writes `graphite/video.mp4` and `mint/video.mp4` under the specified directory. Each variant pairs an object photograph with its description. Choose `--variant graphite` or `--variant mint` to render one design.
+### Appearance by reference
 
-### How the walkthrough continues
+Render the same 158-frame camera path with two washing machine designs. Each variant pairs a reference image with its description.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
+  --case examples/specify_object_appearance --variant both \
+  --out outputs/specify_object_appearance
+```
+
+The command writes `graphite/video.mp4` and `mint/video.mp4` under the output directory. Choose `--variant graphite` or `--variant mint` to render one design.
+
+## Scene and camera settings
+
+<details>
+<summary><strong>How the walkthrough continues</strong></summary>
 
 Long trajectories use 90-frame windows spaced 68 frames apart. Each continuation keeps seven latent time steps covering the 22 shared frames. The decoded image at the start of the overlap anchors the next window. The model decodes the assembled latent sequence into one video.
 
 With `--memory auto`, the pipeline stores rectangular crops from generated frames under `memory/`. It can reuse a crop when the same object is visible in a later window. Inspect `generated_references` in each `segments/*/window.json` to find the source frames. Glass Studio schedules supplied references explicitly and disables generated crop retrieval. The `--memory off` switch disables automatic retrieval and keeps supplied references by default.
+
+</details>
 
 <details>
 <summary><strong>Build a custom scene</strong></summary>
