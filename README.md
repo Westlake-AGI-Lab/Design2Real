@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://chenxi-song.github.io/design2real/"><img src="assets/teaser.webp" width="96%" alt="AI-generated walkthroughs with matching 3D object box overlays"></a>
+  <img src="assets/teaser.gif" width="96%" alt="Design2Real walkthroughs">
 </p>
 
 **Design2Real** turns a **structured floor plan** and a matching opening image into a photorealistic walkthrough video along a specified camera trajectory. You control the position, size and orientation of each piece of furniture. Reference images guide its appearance, and object memory helps preserve it when the camera returns.
@@ -48,9 +48,6 @@ python tools/download_weights.py
 
 To store the weights elsewhere, export `D2R_WEIGHTS_DIR` before downloading and keep it set for inference.
 
-<details>
-<summary>Model files and local paths</summary>
-
 The downloader checks the model files against pinned SHA-256 digests.
 
 | Component | Path under `weights/` |
@@ -62,8 +59,6 @@ The downloader checks the model files against pinned SHA-256 digests.
 Keep the linked base files in place. If you already have these components, use `--base`, `--ckpt` and `--larry` to point inference at the prepared Ref2VA directory, adapter directory and accelerator file.
 
 See the [MiniMax H3 terms](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/LICENSE) and [third-party notices](THIRD_PARTY.md) for usage and display restrictions.
-
-</details>
 
 ## Walkthrough examples
 
@@ -97,8 +92,6 @@ CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
 The command writes `graphite/video.mp4` and `mint/video.mp4` under the output directory. Choose `--variant graphite` or `--variant mint` to render one design.
 
 ## Scene and camera settings
-
-How the walkthrough continues
 
 Long trajectories use 90-frame windows spaced 68 frames apart. Each continuation keeps seven latent time steps covering the 22 shared frames. The decoded image at the start of the overlap anchors the next window. The model decodes the assembled latent sequence into one video.
 
