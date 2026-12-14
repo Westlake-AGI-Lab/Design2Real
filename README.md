@@ -13,7 +13,7 @@
   <a href="https://chenxi-song.github.io/design2real/"><img src="assets/teaser.webp" width="96%" alt="AI-generated walkthroughs with matching 3D object box overlays"></a>
 </p>
 
-**Design2Real** turns a **structured floor plan** and a matching opening image into a video along your camera path. You control the position, size and orientation of each piece of furniture. Reference images guide its appearance, and object memory helps preserve it when the camera returns.
+**Design2Real** turns a **structured floor plan** and a matching opening image into a photorealistic walkthrough video along a specified camera trajectory. You control the position, size and orientation of each piece of furniture. Reference images guide its appearance, and object memory helps preserve it when the camera returns.
 
 ## Quick start
 
@@ -21,7 +21,7 @@
 
 Use Bash on Linux x86-64 with Python 3.10, a CUDA 12.4-compatible NVIDIA driver and a C++17 compiler available as `c++`.
 
-We tested the examples on a single H200. The pipeline automatically moves inactive components to CPU memory to reduce GPU memory use. Peak usage varies with the window length and number of reference images. Allow about 146 GB of disk space for model weights, plus space for the environment and outputs.
+We tested the examples on a single H200 with approximately 90 GiB of GPU memory usage. The pipeline automatically offloads inactive components to CPU memory. Allow about 146 GB of disk space for model weights, plus space for the environment and outputs.
 
 ```bash
 git clone https://github.com/Westlake-AGI-Lab/Design2Real.git
