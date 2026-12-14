@@ -77,10 +77,9 @@ class AppearanceMemory:
         return [r for label,r in sorted(self.records.items()) if r['source_frame']<left and (self.owner[left:end]==label).any()]
 
 
-def external_refs(manifest,objects,out):
-    if not manifest:return {}
+def external_refs(manifest, objects, out, rows):
     refs={}
-    for row in json.loads(manifest.read_text()):
+    for row in rows:
         label=row['label']
         if label not in objects or label in refs:raise ValueError(f'Unknown or repeated reference label {label}')
         source=manifest.parent/row['image']

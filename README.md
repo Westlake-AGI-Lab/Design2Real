@@ -80,21 +80,21 @@ With `--memory auto`, the pipeline stores rectangular crops from generated frame
 
 ## Build a custom scene
 
-1. Copy and edit the [study template](examples/custom_room_template/floorplan.json). Use metres, Z up and a union of rectangular floor regions. Specify wall openings, oriented furniture boxes and camera keyframes from `t=0` to `t=1`. Check that the route is clear. The builder validates input fields and dimensions. Choose 56 frames for a short clip or `90 + 68*k` frames for a walkthrough, with integer `k ≥ 0`.
+1. Copy and edit the [study template](examples/custom_room_template/floorplan.json). Use metres, Z up and a union of rectangular floor regions. Specify wall openings, oriented furniture boxes and camera keyframes from `t=0` to `t=1`. The builder checks camera clearance, furniture footprints and box collisions. Review any warnings about furniture overlapping walls. Choose 56 frames for a short clip or `90 + 68*k` frames for a walkthrough, with integer `k ≥ 0`.
 2. Build into a new directory. The command below uses the unmodified template.
 
 ```bash
 python tools/build_scene.py --plan examples/custom_room_template/floorplan.json --out workspace/my_scene
 ```
 
-The builder writes the plan preview and label registry to `design/`. In `scene/` it renders the 1024 × 768 DUVF geometry video and a separate 384 × 288 object-ID and depth pass. Rebuild in a new directory after changing geometry or object captions.
+The builder writes the plan preview and label registry to `design/`. In `scene/` it renders the 1024 × 768 DUVF geometry video and a separate 384 × 288 object-ID and depth pass. For edits, keep each object’s `id` and rebuild from the saved `design/floorplan.json` into a new directory. It carries the label registry, including retired labels. To edit a separate plan, pass `--registry workspace/my_scene/design/label-registry.json`.
 
 3. Add a matching 1024 × 768 image at `workspace/my_scene/photo.png`. In `config.json`, use `global_prompt` for the empty room, finishes and lighting. Put furniture descriptions in each object's `caption` in the plan. For each object, the model routes direct attention to its description and optional image using the projected box coverage.
-4. Optionally add `workspace/my_scene/refs.json`. Replace the example label with an integer from `design/label-registry.json`. Image paths are relative to the JSON file. A mask uses white for the object and black for the background. Omit the mask to use image alpha or the full photograph.
+4. Optionally add `workspace/my_scene/refs.json`. Use the object’s `id` from the plan, or its numeric `label` from `design/label-registry.json`. Image paths are relative to the JSON file. A mask uses white for the object and black for the background. Omit the mask to use image alpha or the full photograph.
 
 ```json
 [
-  {"label": 14, "image": "materials/chair.png", "mask": "materials/chair_mask.png"}
+  {"object_id": "desk_chair", "image": "materials/chair.png", "mask": "materials/chair_mask.png"}
 ]
 ```
 

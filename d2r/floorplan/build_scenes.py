@@ -52,7 +52,11 @@ def objects_from_plan(plan, label_registry=None):
         for obj in objects:
             ident=obj['object_id']
             if ident not in label_registry:
-                label_registry[ident]=max(label_registry.values(),default=0)+1
+                # Retain deleted IDs so an old reference cannot attach to a new object.
+                label = max(label_registry.values(), default=0) + 1
+                if label > 65535:
+                    raise ValueError("No more uint16 labels available")
+                label_registry[ident] = label
             obj['label']=label_registry[ident]
     return objects
 

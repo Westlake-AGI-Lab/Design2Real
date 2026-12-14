@@ -23,7 +23,7 @@ def write_json(path: Path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def build_from_floorplan(plan_path: Path, out_case_dir: Path, workers: int = 8):
+def build_from_floorplan(plan_path: Path, out_case_dir: Path, workers: int = 8, registry: Path | None = None):
     out_case_dir.mkdir(exist_ok=True, parents=True)
     if any(out_case_dir.iterdir()):
         raise FileExistsError(f"Use a new or empty output directory: {out_case_dir}")
@@ -38,13 +38,13 @@ def build_from_floorplan(plan_path: Path, out_case_dir: Path, workers: int = 8):
     n_frames = int(raw_plan["camera"]["frames"])
     if n_frames != 56 and (n_frames < 90 or (n_frames - 90) % 68):
         raise ValueError("Select 56 or 90 + 68*k frames for inference")
-    reg_path = plan_path.parent / "label-registry.json"
-    reg = json.loads(reg_path.read_text(encoding="utf-8")) if reg_path.is_file() else {}
+    reg_path = registry or plan_path.parent / "label-registry.json"
+    reg = None
+    if registry is not None or reg_path.is_file():
+        reg = json.loads(reg_path.read_text(encoding="utf-8"))
 
     plan, reg = validate(raw_plan, reg, expected_frames=n_frames)
     objects = objects_from_plan(plan, reg)
-    if len({o["object_id"] for o in objects}) != len(objects):
-        raise ValueError("A generated structural ID collides with another object ID")
     poses, ks = cameras(plan)
 
     materials = raw_plan.get("materials", {})
@@ -93,7 +93,7 @@ def build_from_floorplan(plan_path: Path, out_case_dir: Path, workers: int = 8):
     design_dir = out_case_dir / "design"
     design_dir.mkdir(parents=True, exist_ok=True)
     write_json(design_dir / "meta.json", meta)
-    write_json(design_dir / "floorplan.json", plan)
+    write_json(design_dir / "floorplan.json", dict(plan, label_registry=reg))
     write_json(design_dir / "label-registry.json", reg)
     write_json(design_dir / "scene.json", {"objects": objects, "c2w": meta["c2w"], "K_target": meta["K_target"]})
     draw_plan(plan, design_dir / "floorplan.png")
@@ -125,13 +125,16 @@ def main():
     group.add_argument("--plan", type=Path, help="Path to a floorplan.json specification")
     group.add_argument("--meta", type=Path, help="Path to an existing meta.json with c2w, K_target, and 3D objects")
     parser.add_argument("--out", type=Path, required=True, help="Output case directory (when using --plan) or scene directory (when using --meta)")
+    parser.add_argument("--registry", type=Path, help="Reuse a previous design/label-registry.json with --plan")
     parser.add_argument("--frames", type=int, default=None, help="Optional frame count override when rendering from --meta")
     parser.add_argument("--workers", type=int, default=8, help="Parallel CPU raycasting workers")
     args = parser.parse_args()
 
     if args.plan is not None:
-        build_from_floorplan(args.plan.resolve(), args.out.resolve(), workers=args.workers)
+        build_from_floorplan(args.plan.resolve(), args.out.resolve(), workers=args.workers, registry=args.registry)
     else:
+        if args.registry is not None:
+            parser.error("--registry requires --plan")
         meta = json.loads(args.meta.read_text(encoding="utf-8"))
         n_frames = args.frames if args.frames is not None else len(meta["c2w"])
         out_dir = args.out.absolute()

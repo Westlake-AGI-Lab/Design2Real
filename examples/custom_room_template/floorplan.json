@@ -188,5 +188,22 @@
         "pitch_deg": -5.0
       }
     ]
+  },
+  "label_registry": {
+    "floor_0": 1,
+    "ceiling_0": 2,
+    "north_0_0": 3,
+    "north_1_0": 4,
+    "north_1_1": 5,
+    "north_window_1": 6,
+    "north_2_0": 7,
+    "south_0_0": 8,
+    "west_0_0": 9,
+    "east_0_0": 10,
+    "east_1_1": 11,
+    "east_2_0": 12,
+    "oak_desk": 13,
+    "desk_chair": 14,
+    "wall_bookshelf": 15
   }
 }

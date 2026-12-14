@@ -5,6 +5,10 @@ import re
 
 import numpy as np
 
+from .build_scenes import cameras, objects_from_plan
+from .collisions import check_layout
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -65,6 +69,15 @@ def validate(plan, registry=None, *, expected_frames=56):
     for k in knots:
         vector(k['position'],3,'camera position');vector([k['yaw_deg'],k['pitch_deg']],2,'camera angles')
         require(abs(k['pitch_deg'])<85,'Avoid vertical camera singularity')
-    reg=dict(registry or {})
-    require(all(type(x)==int and 0<x<65535 for x in reg.values()) and len(set(reg.values()))==len(reg),'Invalid/repeated label registry values')
+    reg = dict(p.get('label_registry', {}))
+    for name, label in (registry or {}).items():
+        require(reg.setdefault(name, label) == label, f'Conflicting labels for {name}')
+    require(all(type(x) == int and 0 < x <= 65535 for x in reg.values())
+            and len(set(reg.values())) == len(reg), 'Invalid/repeated label registry values')
+    objects = objects_from_plan(p, reg)
+    require(len({o['object_id'] for o in objects}) == len(objects), 'Duplicate structural or object ID')
+    poses, _ = cameras(p)
+    if p.get('open_sky'):
+        objects = [o for o in objects if o['category'] != 'ceiling']
+    check_layout(p, objects, poses, knots)
     return p,reg

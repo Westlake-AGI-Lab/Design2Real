@@ -102,10 +102,19 @@ def validate_inputs(scene_dir: Path, photo_path: Path, frames: int, window: int,
     objects = {int(obj["label"]): obj for obj in meta["objects"] if not obj.get("deleted")}
     if not set(np.unique(owner)).issubset({0, *objects}):
         raise ValueError("Proxy geometry contains an unregistered object label")
+    rows = []
     if refs_path is not None:
         rows = read_json(refs_path)
-        if any(type(r.get("label")) is not int or not r.get("image") for r in rows):
-            raise ValueError("Each reference requires an integer label and an image")
+        for row in rows:
+            if "object_id" in row:
+                name = row["object_id"]
+                matches = [label for label, obj in objects.items() if obj["object_id"] == name]
+                if len(matches) != 1:
+                    raise ValueError(f"Unknown or ambiguous reference object_id: {name}")
+                if row.setdefault("label", matches[0]) != matches[0]:
+                    raise ValueError(f"Reference label does not match object_id: {name}")
+            if type(row.get("label")) is not int or not row.get("image"):
+                raise ValueError("Each reference needs an object_id or integer label and an image")
         labels = [r["label"] for r in rows]
         if len(labels) != len(set(labels)) or not set(labels).issubset(objects):
             raise ValueError("Reference labels in refs.json must exist in meta.json and be unique")
@@ -115,7 +124,7 @@ def validate_inputs(scene_dir: Path, photo_path: Path, frames: int, window: int,
                     p = (refs_path.parent / row[k]).resolve()
                     with Image.open(p) as im:
                         im.verify()
-    return meta, owner, Plan(frames, window)
+    return meta, owner, Plan(frames, window), rows
 
 
 def select_default_refs(bank: AppearanceMemory, external: dict, plan: Plan, win_idx: int) -> list[dict]:
@@ -200,9 +209,9 @@ def run_case(
     if no_external:
         refs_path = None
 
-    meta, owner, plan = validate_inputs(scene_dir, photo_path, frames, window, refs_path)
+    meta, owner, plan, ref_rows = validate_inputs(scene_dir, photo_path, frames, window, refs_path)
     if not no_external:
-        available = {r["label"] for r in read_json(refs_path)} if refs_path else set()
+        available = {r["label"] for r in ref_rows}
         for key in ("reference_allowlist", "explicit_reference_windows"):
             for index, row in cfg.get(key, {}).items():
                 labels = [int(label) for label in row]
@@ -261,7 +270,7 @@ def run_case(
     comp.video_vae.set_attention_backend("native")
 
     bank = AppearanceMemory(scene_dir, out_dir, plan, meta, owner)
-    external = external_refs(refs_path, bank.objects, out_dir)
+    external = external_refs(refs_path, bank.objects, out_dir, ref_rows)
     silence = load_file(str(SILENCE_ASSET))["silence"]
 
     history_latents = [1 if cfg.get("anchor_mode", "single-photo") == "single-photo" else 7] + [7] * (plan.count - 1)
