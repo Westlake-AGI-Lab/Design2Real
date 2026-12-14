@@ -8,21 +8,21 @@ Design2Real generates a walkthrough along a camera path through a furnished spac
 
 [![AI-generated walkthroughs with layout overlays](assets/teaser.webp)](https://chenxi-song.github.io/design2real/)
 
-*The walkthroughs shown above are AI-generated.*
-
-This release includes a CPU renderer, the video inference pipeline and four example scenes. You can start from a structured plan or a prepared 3D scene. The examples include aligned opening images. For a new scene, supply an image matching the first camera pose. The drawing-to-program agent, iterative verification, opening-image generation and training pipeline are outside this release.
+The four examples include a camera path and an aligned opening image. For a new walkthrough, start with a [structured floor plan](examples/custom_room_template/floorplan.json) or a prepared 3D scene and supply an image matching the first camera pose. The CPU renderer builds the geometry video that guides generation.
 
 ## Installation
 
-Run the commands below in Bash on Linux x86-64. Use Python 3.10, a CUDA 12.4-compatible NVIDIA driver and a C++17 compiler available as `c++`. The CPU renderer builds a shared library in its output directory. Video export uses imageio-ffmpeg.
+Use Bash on Linux x86-64 with Python 3.10, a CUDA 12.4-compatible NVIDIA driver and a C++17 compiler available as `c++`.
 
-We tested one H200 per process and observed about 90 GiB of GPU memory in use. Allow about 146 GB for model files, additional space for the Python environment and outputs, and enough host memory to offload the models.
+We tested the examples on a single H200. The pipeline automatically moves inactive components to CPU memory to reduce GPU memory use. Peak usage varies with the window length and number of reference images. Allow about 146 GB of disk space for model weights, plus space for the environment and outputs.
 
 ```bash
 git clone https://github.com/Westlake-AGI-Lab/Design2Real.git
 cd Design2Real
+
 python3.10 -m venv .venv
 source .venv/bin/activate
+
 python -m pip install --upgrade pip
 python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
 python -m pip install -r requirements.txt
@@ -33,7 +33,7 @@ python -m pip check
 
 ## Model weights
 
-Review the [MiniMax H3 terms](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/LICENSE) and [third-party notices](THIRD_PARTY.md) before use. Check the territorial and output display restrictions. Clearly label publicly shared generated media as machine-generated.
+See the [MiniMax H3 terms](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/LICENSE) and [third-party notices](THIRD_PARTY.md) for usage and display restrictions.
 
 ```bash
 python tools/download_weights.py
@@ -51,13 +51,15 @@ Keep the linked base files in place. If you already have these components, use `
 
 ## Generate a walkthrough
 
-Start with the two-window roof example. Run from the repository root and choose a **new output directory** for each run. An existing run is never resumed or overwritten.
+Start with the two-window Roof Garden example. Run from the repository root and choose a new output directory for each run.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py --case examples/roof_garden --out outputs/roof_garden
 ```
 
-Open `outputs/roof_garden/video.mp4` to see the 158-frame walkthrough. Each run also writes a storyboard, a `result.json` summary and per-window object bindings in `segments/`. Videos are silent, 1024 × 768 at 24 fps. The default `larry8` preset runs eight denoising steps per window with adapter alpha 128 and Larry strength 1.0. The optional `native50` preset uses 50 steps without Larry and defaults to alpha 96.
+Open `outputs/roof_garden/video.mp4` to see the 158-frame walkthrough. Each run also writes a storyboard, a `result.json` summary and per-window object bindings in `segments/`. Videos are silent, 1024 × 768 at 24 fps.
+
+The examples use the Design2Real adapter together with the Larry H3 Turbo LoRA for faster inference.
 
 ```bash
 # Automatic reuse of generated object crops, 294 frames
@@ -78,7 +80,8 @@ Long trajectories use 90-frame windows spaced 68 frames apart. Each continuation
 
 With `--memory auto`, the pipeline stores rectangular crops from generated frames under `memory/`. It can reuse a crop when the same object is visible in a later window. Inspect `generated_references` in each `segments/*/window.json` to find the source frames. Glass Studio schedules supplied references explicitly and disables generated crop retrieval. The `--memory off` switch disables automatic retrieval and keeps supplied references by default.
 
-## Build a custom scene
+<details>
+<summary><strong>Build a custom scene</strong></summary>
 
 1. Copy and edit the [study template](examples/custom_room_template/floorplan.json). Use metres, Z up and a union of rectangular floor regions. Specify wall openings, oriented furniture boxes and camera keyframes from `t=0` to `t=1`. The builder checks camera clearance, furniture footprints and box collisions. Review any warnings about furniture overlapping walls. Choose 56 frames for a short clip or `90 + 68*k` frames for a walkthrough, with integer `k ≥ 0`.
 2. Build into a new directory. The command below uses the unmodified template.
@@ -105,6 +108,8 @@ CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py --case workspace/my_scene -
 ```
 
 For a prepared 3D scene, follow the [example metadata](examples/roof_garden/design/meta.json) and use `python tools/build_scene.py --meta my_meta.json --out workspace/another_scene/scene`. Supply `photo.png` and a `global.txt` room description in `workspace/another_scene/`.
+
+</details>
 
 ## Citation
 

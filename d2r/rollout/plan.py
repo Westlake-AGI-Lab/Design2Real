@@ -1,5 +1,4 @@
 """Cut only on the native 17 RGB / 5 latent clock; copy seven clean latents on each return."""
-import numpy as np
 from d2r.h3_runtime.full_length import full_length_geometry
 
 
@@ -7,7 +6,7 @@ class Plan:
     history = 7
     lock_frames = 22
 
-    def __init__(self, frames, window, owner=None, props=()):
+    def __init__(self, frames, window):
         if window not in (56,90) or frames < 56:
             raise ValueError('Choose a 56- or 90-frame window and at least 56 output frames')
         self.frames = frames
@@ -16,22 +15,6 @@ class Plan:
         starts = [0]
         while starts[-1]+window < frames:
             starts.append(starts[-1]+self.stride)
-        self.changes = []
-        visits = []
-        if owner is not None:
-            for label in props:
-                seen = (owner[:frames]==label).any((1,2))
-                seen[0] = False
-                spans = np.flatnonzero(np.diff(np.r_[False,seen,False])).reshape(-1,2)
-                if len(spans)>=2:
-                    visits.append((int(spans[0,0]),int(spans[1,0]),int(label)))
-        for first, returned, label in sorted(visits,key=lambda item:item[1]):
-            if any(first < start+self.lock_frames <= returned for start in starts[1:]):
-                continue
-            new = ((returned-self.lock_frames)//17)*17
-            if frames>window and new>0 and first < new+self.lock_frames <= returned:
-                starts = sorted(set(starts+[new]))
-                self.changes.append(dict(label=label,first=first,returned=returned,inserted_start=new))
         self.starts = starts
         self.count = len(starts)
         self.z = full_length_geometry(window).decode_latents
