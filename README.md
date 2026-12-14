@@ -22,7 +22,7 @@
   <a href="#citation">Cite</a>
 </p>
 
-## Quick start
+## <img src="assets/icons/terminal.svg" width="30" height="24" align="absmiddle" alt="">Quick start
 
 ### Installation
 
@@ -65,7 +65,7 @@ Keep the linked base files in place. If you already have these components, use `
 
 See the [MiniMax H3 terms](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed227ee7df40d41602854ae760620d6eb651fe/LICENSE) and [third-party notices](THIRD_PARTY.md) for usage and display restrictions.
 
-## Walkthrough examples
+## <img src="assets/icons/walkthrough.svg" width="30" height="24" align="absmiddle" alt="">Walkthrough examples
 
 Run the two-window Roof Garden example from the repository root. Choose a new output directory for each run.
 
@@ -77,6 +77,10 @@ CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
 > Open `outputs/roof_garden/video.mp4` to see the 158-frame walkthrough. Each run also writes a storyboard, a `result.json` summary and per-window object bindings in `segments/`. Videos are silent, 1024 × 768 at 24 fps.
 
 Modern Family Home uses object memory to save and reuse crops from earlier frames. Glass Studio uses supplied references from the opening view when the camera returns. Both walkthroughs run for 294 frames.
+
+<p align="center">
+  <img src="assets/modern-family-home.jpg" width="100%" alt="Modern Family Home floor plan and camera path, with the living room at the start and the kitchen at the end of the walkthrough.">
+</p>
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
@@ -97,13 +101,17 @@ CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
 > The command writes `graphite/video.mp4` and `mint/video.mp4` under the output directory.<br>
 > Choose `--variant graphite` or `--variant mint` to render one design.
 
-## Scene and camera settings
+## <img src="assets/icons/plan.svg" width="30" height="24" align="absmiddle" alt="">Scene and camera settings
 
 Long trajectories use 90-frame windows spaced 68 frames apart. Each continuation keeps seven latent time steps covering the 22 shared frames. The decoded image at the start of the overlap anchors the next window. The model decodes the assembled latent sequence into one video.
 
 With `--memory auto`, the pipeline stores rectangular crops from generated frames under `memory/`. It can reuse a crop when the same object is visible in a later window. Inspect `generated_references` in each `segments/*/window.json` to find the source frames.
 
 Glass Studio schedules supplied references explicitly and disables generated crop retrieval. The `--memory off` switch disables automatic retrieval and keeps supplied references by default.
+
+<p align="center">
+  <img src="assets/glass-studio.jpg" width="100%" alt="Glass Studio walkthrough from the purple vase and brass lamp to the workbench and back to the same corner.">
+</p>
 
 <details>
 <summary><strong>Build a custom scene</strong></summary>
@@ -138,7 +146,7 @@ For a prepared 3D scene, follow the [example metadata](examples/roof_garden/desi
 
 </details>
 
-## Citation
+## <img src="assets/icons/citation.svg" width="30" height="24" align="absmiddle" alt="">Citation
 
 ```bibtex
 @misc{song2026design2real,
