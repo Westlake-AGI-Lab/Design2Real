@@ -5,21 +5,15 @@
 </p>
 
 <p align="center">
-  Chenxi&nbsp;Song<sup>1</sup> &ensp; Yujie&nbsp;Yan<sup>2</sup> &ensp; Jiuyun&nbsp;Zhang<sup>2</sup> &ensp;
-  Zirui&nbsp;Li<sup>2</sup> &ensp; Minghui&nbsp;Hu<sup>3</sup> &ensp; Chi&nbsp;Zhang<sup>1</sup><br>
-  <sub><sup>1</sup>&nbsp;AGI&nbsp;Lab,&nbsp;Westlake&nbsp;University &ensp; <sup>2</sup>&nbsp;Nanyang&nbsp;Technological&nbsp;University &ensp; <sup>3</sup>&nbsp;Spellbrush</sub>
-</p>
-
-<p align="center">
-  <a href="https://chenxi-song.github.io/design2real/"><img src="assets/project-page.svg" alt="Project Page" height="34"></a>
-  <a href="https://huggingface.co/Chenxis27/Design2Real"><img src="assets/model-weights.svg" alt="Model Weights on Hugging Face" height="34"></a>
+  <a href="https://chenxi-song.github.io/design2real/"><img src="https://img.shields.io/badge/Project-Page-007ec6?logo=github&amp;logoColor=white" alt="Project Page"></a>
+  <a href="https://huggingface.co/Chenxis27/Design2Real"><img src="https://img.shields.io/badge/Hugging%20Face-Weights-ffce44?logo=huggingface&amp;logoColor=ffce44" alt="Model Weights on Hugging Face"></a>
 </p>
 
 <p align="center">
   <a href="https://chenxi-song.github.io/design2real/"><img src="assets/teaser.webp" width="96%" alt="AI-generated walkthroughs with matching 3D object box overlays"></a>
 </p>
 
-**Design2Real** turns a [structured floor plan](examples/custom_room_template/floorplan.json) and a matching opening image into a video along your camera path. You control the position, size and orientation of each piece of furniture. Reference images guide its appearance, and object memory helps preserve it when the camera returns.
+**Design2Real** turns a **structured floor plan** and a matching opening image into a video along your camera path. You control the position, size and orientation of each piece of furniture. Reference images guide its appearance, and object memory helps preserve it when the camera returns.
 
 ## Quick start
 
@@ -73,18 +67,7 @@ See the [MiniMax H3 terms](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/42ed
 
 ## Walkthrough examples
 
-<p align="center">
-  <a href="examples/roof_garden"><img src="examples/roof_garden/photo.png" width="23%" alt="Roof Garden"></a>
-  <a href="examples/modern_family_home"><img src="examples/modern_family_home/photo.png" width="23%" alt="Modern Family Home"></a>
-  <a href="examples/glass_studio"><img src="examples/glass_studio/photo.png" width="23%" alt="Glass Studio"></a>
-  <a href="examples/specify_object_appearance"><img src="examples/specify_object_appearance/photo.png" width="23%" alt="Appliance references"></a>
-</p>
-
-Each example includes the scene layout, camera path and opening image. Click an image to explore its files.
-
-### Roof Garden
-
-Run this two-window walkthrough from the repository root. Choose a new output directory for each run.
+Run the two-window Roof Garden example from the repository root. Choose a new output directory for each run.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
@@ -93,9 +76,7 @@ CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
 
 Open `outputs/roof_garden/video.mp4` to see the 158-frame walkthrough. Each run also writes a storyboard, a `result.json` summary and per-window object bindings in `segments/`. Videos are silent, 1024 × 768 at 24 fps.
 
-### Object memory
-
-**Modern Family Home** automatically saves and reuses object crops from generated frames. **Glass Studio** uses supplied references from the opening view when the camera returns. Both walkthroughs run for 294 frames.
+Modern Family Home uses object memory to save and reuse crops from earlier frames. Glass Studio uses supplied references from the opening view when the camera returns. Both walkthroughs run for 294 frames.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
@@ -105,9 +86,7 @@ CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
   --case examples/glass_studio --out outputs/glass_studio
 ```
 
-### Appearance by reference
-
-Render the same 158-frame camera path with two washing machine designs. Each variant pairs a reference image with its description.
+To compare two washing machine designs, render the same 158-frame camera path twice. Each variant pairs a reference image with a description of the appliance.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python tools/run_inference.py \
@@ -119,14 +98,11 @@ The command writes `graphite/video.mp4` and `mint/video.mp4` under the output di
 
 ## Scene and camera settings
 
-<details>
-<summary><strong>How the walkthrough continues</strong></summary>
+How the walkthrough continues
 
 Long trajectories use 90-frame windows spaced 68 frames apart. Each continuation keeps seven latent time steps covering the 22 shared frames. The decoded image at the start of the overlap anchors the next window. The model decodes the assembled latent sequence into one video.
 
 With `--memory auto`, the pipeline stores rectangular crops from generated frames under `memory/`. It can reuse a crop when the same object is visible in a later window. Inspect `generated_references` in each `segments/*/window.json` to find the source frames. Glass Studio schedules supplied references explicitly and disables generated crop retrieval. The `--memory off` switch disables automatic retrieval and keeps supplied references by default.
-
-</details>
 
 <details>
 <summary><strong>Build a custom scene</strong></summary>
