@@ -116,7 +116,7 @@ python tools/build_scene.py --plan examples/custom_room_template/floorplan.json 
 
 The builder writes the plan preview and label registry to `design/`. In `scene/` it renders the 1024 × 768 DUVF geometry video and a separate 384 × 288 object-ID and depth pass. For edits, keep each object’s `id` and rebuild from the saved `design/floorplan.json` into a new directory. It carries the label registry, including retired labels. To edit a separate plan, pass `--registry workspace/my_scene/design/label-registry.json`.
 
-3. Add a matching 1024 × 768 image at `workspace/my_scene/photo.png`. In `config.json`, use `global_prompt` for the empty room, finishes and lighting. Put furniture descriptions in each object's `caption` in the plan. For each object, the model routes direct attention to its description and optional image using the projected box coverage.
+3. Add a matching 1024 × 768 image at `workspace/my_scene/photo.png`. In `config.json`, use `global_prompt` for the empty room, finishes and lighting. Put furniture descriptions in each object's `caption` in the plan. To reduce semantic interference between objects, this release uses each object's projected box coverage to gate direct attention to both its text and reference image tokens.
 4. Optionally add `workspace/my_scene/refs.json`. Use the object’s `id` from the plan, or its numeric `label` from `design/label-registry.json`. Image paths are relative to the JSON file. A mask uses white for the object and black for the background. Omit the mask to use image alpha or the full photograph.
 
 ```json
