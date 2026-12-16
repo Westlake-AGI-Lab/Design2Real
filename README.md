@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.24569"><img src="https://img.shields.io/badge/arXiv-2612.24569-b31b1b?logo=arxiv&amp;logoColor=white" alt="arXiv: 2612.24569"></a>&ensp;
   <a href="https://chenxi-song.github.io/design2real/"><img src="https://img.shields.io/badge/Project-Page-007ec6?logo=github&amp;logoColor=white" alt="Project Page"></a>&ensp;
   <a href="https://huggingface.co/Chenxis27/Design2Real"><img src="https://img.shields.io/badge/Hugging%20Face-Weights-ffce44?logo=huggingface&amp;logoColor=ffce44" alt="Model Weights on Hugging Face"></a>
 </p>
@@ -152,10 +153,11 @@ For a prepared 3D scene, follow the [example metadata](examples/roof_garden/desi
 ## <img src="assets/icons/citation.svg" width="30" height="24" align="absmiddle" alt="">Citation
 
 ```bibtex
-@misc{song2026design2real,
-  title  = {{Design2Real}: Programmable Indoor Walkthrough Video Generation from Floor Plans},
-  author = {Song, Chenxi and Yan, Yujie and Zhang, Jiuyun and Li, Zirui and Hu, Minghui and Zhang, Chi},
-  year   = {2026},
-  url    = {https://chenxi-song.github.io/design2real/}
+@article{song2026design2real,
+  title   = {{Design2Real}: Programmable Indoor Walkthrough Video Generation from Floor Plans},
+  author  = {Song, Chenxi and Yan, YuJie and Zhang, Jiuyun and Li, Zirui and Hu, Minghui and Zhang, Chi},
+  journal = {arXiv preprint arXiv:2612.24569},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.24569}
 }
 ```
