@@ -154,7 +154,7 @@ For a prepared 3D scene, follow the [example metadata](examples/roof_garden/desi
 
 ```bibtex
 @article{song2026design2real,
-  title   = {{Design2Real}: Programmable Indoor Walkthrough Video Generation from Floor Plans},
+  title   = {Design2Real: Programmable Indoor Walkthrough Video Generation from Floor Plans},
   author  = {Song, Chenxi and Yan, YuJie and Zhang, Jiuyun and Li, Zirui and Hu, Minghui and Zhang, Chi},
   journal = {arXiv preprint arXiv:2612.24569},
   year    = {2026},
